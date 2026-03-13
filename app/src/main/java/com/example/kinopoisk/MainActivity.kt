@@ -5,7 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.kinopoisk.databinding.ActivityMainBinding
 
 // Главная Activity приложения.
-// Здесь будет контейнер для фрагментов (список фильмов, детали и т.д.)
+// Используется ViewBinding для безопасной работы с layout.
 
 class MainActivity : AppCompatActivity() {
 
@@ -14,7 +14,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Инициализация ViewBinding
         binding = ActivityMainBinding.inflate(layoutInflater)
+
+        // Устанавливаем layout
         setContentView(binding.root)
     }
 }

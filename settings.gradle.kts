@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KinopoiskDiploma"
+rootProject.name = "Kinopoisk"
 include(":app")

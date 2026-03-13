@@ -1,13 +1,18 @@
-plugins {
+import java.util.Properties
 
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
+plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
 
-    // Dependency Injection
-    alias(libs.plugins.hilt)
-
-    // Современная замена kapt
     alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -26,80 +31,82 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        // Получаем API ключ
+        val apiKey = localProperties.getProperty("KINOPOISK_API_KEY") ?: ""
+
+        buildConfigField("String", "KINOPOISK_API_KEY", "\"$apiKey\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
 
-        // Включаем ViewBinding для удобной работы с layout
+        // Включаем ViewBinding
         viewBinding = true
+        buildConfig = true
     }
 
     compileOptions {
 
-        // Используем современную JVM
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
 
     kotlin {
-        // Настройки компилятора Kotlin (новый API вместо kotlinOptions)
+
         compilerOptions {
 
-            // Используем современную JVM
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
         }
     }
+}
 
-    dependencies {
+dependencies {
 
-        // Основные Android библиотеки
+    // Основные Android библиотеки
 
-        implementation(libs.core.ktx)
-        implementation(libs.appcompat)
-        implementation(libs.material)
+    implementation(libs.core.ktx)
+    implementation(libs.appcompat)
+    implementation(libs.material)
+    implementation(libs.constraintlayout)
 
-        // Coroutines для асинхронной работы (API, база данных)
+    // Coroutines
 
-        implementation(libs.coroutines)
+    implementation(libs.coroutines)
 
-        // MVVM архитектура
+    // MVVM
 
-        implementation(libs.lifecycle.viewmodel)
-        implementation(libs.lifecycle.livedata)
-        implementation(libs.lifecycle.runtime)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
+    implementation(libs.lifecycle.runtime)
 
-        // Navigation Component для навигации между экранами
+    // Navigation
 
-        implementation(libs.navigation.fragment)
-        implementation(libs.navigation.ui)
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
 
-        // Retrofit — работа с API Kinopoisk
+    // Retrofit
 
-        implementation(libs.retrofit)
-        implementation(libs.retrofit.gson)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
 
-        // OkHttp — сетевые запросы
+    // OkHttp
 
-        implementation(libs.okhttp)
-        implementation(libs.okhttp.logging)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging)
 
-        // Room — локальная база данных (избранные фильмы)
+    // Room
 
-        implementation(libs.room.runtime)
-        implementation(libs.room.ktx)
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
 
-        // KSP компилятор Room
+    // Hilt
 
-        ksp(libs.room.compiler)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
-        // Hilt — Dependency Injection
+    // Coil
 
-        implementation(libs.hilt.android)
-        ksp(libs.hilt.compiler)
-
-        // Coil — загрузка постеров фильмов
-
-        implementation(libs.coil)
-    }
+    implementation(libs.coil)
 }
