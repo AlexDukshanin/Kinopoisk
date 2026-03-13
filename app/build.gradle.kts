@@ -12,13 +12,13 @@ plugins {
 
 android {
 
-    namespace = "com.example.kinopoiskdiploma"
+    namespace = "com.example.kinopoisk"
 
     compileSdk = 36
 
     defaultConfig {
 
-        applicationId = "com.example.kinopoiskdiploma"
+        applicationId = "com.example.kinopoisk"
 
         minSdk = 31
         targetSdk = 36
