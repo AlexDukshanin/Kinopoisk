@@ -9,6 +9,7 @@ import com.example.kinopoisk.ui.movies.MovieAdapter
 import com.example.kinopoisk.ui.movies.MovieViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
 import kotlinx.coroutines.launch
 
 /*
@@ -45,7 +46,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupRecyclerView() {
 
         binding.moviesRecyclerView.layoutManager =
-            LinearLayoutManager(this)
+            GridLayoutManager(this, 2)
 
         binding.moviesRecyclerView.adapter = adapter
     }

@@ -40,16 +40,16 @@ class MovieAdapter : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
         private val binding: ItemMovieBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        /*
-        Метод привязывает данные фильма к UI
-         */
+
+//Метод привязывает данные фильма к UI.
+//Вызывается для каждого элемента списка.
+
         fun bind(movie: Movie) {
 
+            // название фильма
             binding.titleTextView.text = movie.name ?: "Нет названия"
 
-            binding.yearTextView.text = movie.year?.toString() ?: ""
-
-            // Загрузка постера через Coil
+            // загрузка постера через Coil
             binding.posterImageView.load(movie.poster?.url)
         }
     }
