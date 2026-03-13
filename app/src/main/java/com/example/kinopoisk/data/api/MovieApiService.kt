@@ -4,26 +4,27 @@ import com.example.kinopoisk.data.dto.MoviesResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-// Интерфейс описывает все HTTP запросы к Kinopoisk API.
-// Retrofit автоматически создаёт реализацию этого интерфейса.
+// Интерфейс описывает HTTP запросы к Kinopoisk API.
+// Retrofit автоматически создаёт реализацию.
 
 interface MovieApiService {
 
-    // Получить список популярных фильмов
+    // Получить список фильмов
     // https://api.kinopoisk.dev/v1.4/movie
 
     @GET("v1.4/movie")
-    suspend fun getPopularMovies(
+    suspend fun getMovies(
 
-        // Количество фильмов на странице
-        @Query("limit") limit: Int = 20,
-
-        // Номер страницы
+        // номер страницы
         @Query("page") page: Int = 1,
 
-        // Сортировка по рейтингу
+        // количество фильмов
+        @Query("limit") limit: Int = 20,
+
+        // поле сортировки
         @Query("sortField") sortField: String = "rating.kp",
 
+        // тип сортировки (-1 = DESC)
         @Query("sortType") sortType: String = "-1"
 
     ): MoviesResponseDto
