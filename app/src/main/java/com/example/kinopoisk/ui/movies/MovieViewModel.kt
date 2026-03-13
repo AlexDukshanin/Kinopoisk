@@ -28,9 +28,9 @@ class MovieViewModel @Inject constructor(
 
             try {
 
-                val response = repository.getMovies()
+                val movies = repository.getMovies()
 
-                _movies.value = response.docs
+                _movies.value = movies
 
             } catch (e: Exception) {
 

@@ -1,11 +1,24 @@
 package com.example.kinopoisk.data.repository
 
 import com.example.kinopoisk.data.api.MovieApiService
+import com.example.kinopoisk.data.mapper.toMovie
+import com.example.kinopoisk.data.model.Movie
 import javax.inject.Inject
+
+/*
+Repository — слой между API и ViewModel.
+Здесь происходит преобразование DTO → Domain model.
+*/
 
 class MovieRepository @Inject constructor(
     private val api: MovieApiService
 ) {
 
-    suspend fun getMovies() = api.getMovies()
+    suspend fun getMovies(): List<Movie> {
+
+        val response = api.getMovies()
+
+        // преобразуем DTO в модели приложения
+        return response.docs.map { it.toMovie() }
+    }
 }
