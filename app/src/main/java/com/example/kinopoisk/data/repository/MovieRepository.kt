@@ -21,4 +21,14 @@ class MovieRepository @Inject constructor(
         // преобразуем DTO в модели приложения
         return response.docs.map { it.toMovie() }
     }
+
+
+//Поиск фильмов по названию
+
+    suspend fun searchMovies(query: String): List<Movie> {
+
+        val response = api.searchMovies(query)
+
+        return response.docs.map { it.toMovie() }
+    }
 }

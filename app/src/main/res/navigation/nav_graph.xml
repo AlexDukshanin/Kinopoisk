@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Navigation Graph управляет переходами между экранами приложения
+-->
+
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/moviesFragment">
+
+    <!-- Главный экран со списком фильмов -->
+
+    <fragment
+        android:id="@+id/moviesFragment"
+        android:name="com.example.kinopoisk.ui.movies.MoviesFragment"
+        android:label="Movies">
+
+        <action
+            android:id="@+id/action_moviesFragment_to_movieDetailsFragment"
+            app:destination="@id/movieDetailsFragment"/>
+    </fragment>
+
+    <!-- Экран деталей фильма -->
+
+    <fragment
+        android:id="@+id/movieDetailsFragment"
+        android:name="com.example.kinopoisk.ui.details.MovieDetailsFragment"
+        android:label="Movie Details">
+
+        <!-- Передаем ID фильма -->
+
+        <argument
+            android:name="movieId"
+            app:argType="integer"/>
+    </fragment>
+
+</navigation>

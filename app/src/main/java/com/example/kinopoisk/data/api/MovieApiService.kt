@@ -28,4 +28,18 @@ interface MovieApiService {
         @Query("sortType") sortType: String = "-1"
 
     ): MoviesResponseDto
+
+
+//Поиск фильмов по названию
+// поиск фильмов
+@GET("v1.4/movie/search")
+    suspend fun searchMovies(
+
+        @Query("query") query: String,
+
+        @Query("limit") limit: Int = 20,
+
+        @Query("page") page: Int = 1
+
+    ): MoviesResponseDto
 }

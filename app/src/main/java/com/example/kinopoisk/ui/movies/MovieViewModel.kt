@@ -37,5 +37,27 @@ class MovieViewModel @Inject constructor(
                 e.printStackTrace()
             }
         }
+
+
+
+
+    }
+    //Функция поиска фильмов
+    fun searchMovies(query: String) {
+
+        viewModelScope.launch {
+
+            try {
+
+                val movies = repository.searchMovies(query)
+
+                _movies.value = movies
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+
+            }
+        }
     }
 }

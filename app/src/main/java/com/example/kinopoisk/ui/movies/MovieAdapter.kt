@@ -16,10 +16,14 @@ Adapter — это класс, который связывает данные (�
 2. привязку данных к View
 */
 
-class MovieAdapter : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
+class MovieAdapter(
+    private val onMovieClick: (Movie) -> Unit
+) : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
 
     // Список фильмов
     private val movies = mutableListOf<Movie>()
+
+
 
     /*
     Метод обновляет список фильмов.
@@ -46,6 +50,12 @@ class MovieAdapter : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
 
         fun bind(movie: Movie) {
 
+            binding.root.setOnClickListener {
+
+                onMovieClick(movie)
+
+            }
+
             // название фильма
             binding.titleTextView.text = movie.name ?: "Нет названия"
 
@@ -71,4 +81,6 @@ class MovieAdapter : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
     }
 
     override fun getItemCount(): Int = movies.size
+
+
 }
