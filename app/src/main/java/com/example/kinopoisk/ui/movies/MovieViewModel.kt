@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import android.util.Log
 
 @HiltViewModel
 class MovieViewModel @Inject constructor(
@@ -30,18 +31,20 @@ class MovieViewModel @Inject constructor(
 
                 val movies = repository.getMovies()
 
+                Log.d("API_TEST", "movies size = ${movies.size}")
+
                 _movies.value = movies
 
             } catch (e: Exception) {
 
+                Log.e("API_TEST", "error = ${e.message}")
+
                 e.printStackTrace()
             }
         }
-
-
-
-
     }
+
+
     //Функция поиска фильмов
     fun searchMovies(query: String) {
 

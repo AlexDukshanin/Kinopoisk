@@ -19,21 +19,19 @@ Navigation Graph управляет переходами между экрана
 
         <action
             android:id="@+id/action_moviesFragment_to_movieDetailsFragment"
-            app:destination="@id/movieDetailsFragment"/>
-    </fragment>
+            app:destination="@id/movieDetailsFragment" />
 
-    <!-- Экран деталей фильма -->
+    </fragment>
 
     <fragment
         android:id="@+id/movieDetailsFragment"
         android:name="com.example.kinopoisk.ui.details.MovieDetailsFragment"
-        android:label="Movie Details">
-
-        <!-- Передаем ID фильма -->
+        android:label="MovieDetails">
 
         <argument
             android:name="movieId"
-            app:argType="integer"/>
+            app:argType="integer" />
+
     </fragment>
 
 </navigation>

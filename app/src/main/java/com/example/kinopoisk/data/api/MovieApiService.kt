@@ -3,6 +3,8 @@ package com.example.kinopoisk.data.api
 import com.example.kinopoisk.data.dto.MoviesResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Query
+import com.example.kinopoisk.data.dto.MovieDto
+import retrofit2.http.Path
 
 // Интерфейс описывает HTTP запросы к Kinopoisk API.
 // Retrofit автоматически создаёт реализацию.
@@ -42,4 +44,10 @@ interface MovieApiService {
         @Query("page") page: Int = 1
 
     ): MoviesResponseDto
+
+    // НОВЫЙ метод
+    @GET("v1.4/movie/{id}")
+    suspend fun getMovieById(
+        @Path("id") id: Int
+    ): MovieDto
 }

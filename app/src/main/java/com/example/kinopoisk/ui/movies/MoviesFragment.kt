@@ -29,9 +29,13 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private val viewModel: MovieViewModel by viewModels()
 
-    private val adapter = MovieAdapter { movie ->
+    val adapter = MovieAdapter { movie ->
 
-        openMovieDetails(movie.id)
+        val action =
+            MoviesFragmentDirections
+                .actionMoviesFragmentToMovieDetailsFragment(movie.id)
+
+        findNavController().navigate(action)
 
     }
 

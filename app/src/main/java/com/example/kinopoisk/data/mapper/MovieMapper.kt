@@ -2,7 +2,6 @@ package com.example.kinopoisk.data.mapper
 
 import com.example.kinopoisk.data.dto.MovieDto
 import com.example.kinopoisk.data.model.Movie
-import com.example.kinopoisk.data.model.Poster
 
 /*
 Mapper отвечает за преобразование
@@ -19,8 +18,9 @@ fun MovieDto.toMovie(): Movie {
 
         year = year,
 
-        poster = Poster(
-            url = poster?.url
-        )
+        description = description,
+
+        poster = poster?.toPoster()
+
     )
 }
