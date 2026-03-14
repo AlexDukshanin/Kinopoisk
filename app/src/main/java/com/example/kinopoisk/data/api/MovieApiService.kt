@@ -6,6 +6,7 @@ import retrofit2.http.Query
 import com.example.kinopoisk.data.dto.MovieDto
 import retrofit2.http.Path
 
+
 // Интерфейс описывает HTTP запросы к Kinopoisk API.
 // Retrofit автоматически создаёт реализацию.
 

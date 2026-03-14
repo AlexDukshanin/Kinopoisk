@@ -15,11 +15,12 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
-    private val args: MovieDetailsFragmentArgs by navArgs()
-    private val viewModel: MovieDetailsViewModel by viewModels()
-
     private var _binding: FragmentMovieDetailsBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: MovieDetailsViewModel by viewModels()
+
+    private val args: MovieDetailsFragmentArgs by navArgs()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
@@ -43,14 +44,17 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
                 movie?.let {
 
                     binding.titleTextView.text = it.name
+                    binding.yearTextView.text = it.year.toString()
                     binding.descriptionTextView.text = it.description
 
                     binding.posterImageView.load(it.poster?.url)
-
                 }
-
             }
-
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

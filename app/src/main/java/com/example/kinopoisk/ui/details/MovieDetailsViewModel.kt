@@ -10,6 +10,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/*
+ViewModel для экрана деталей фильма
+*/
+
 @HiltViewModel
 class MovieDetailsViewModel @Inject constructor(
     private val repository: MovieRepository
@@ -18,12 +22,20 @@ class MovieDetailsViewModel @Inject constructor(
     private val _movie = MutableStateFlow<Movie?>(null)
     val movie: StateFlow<Movie?> = _movie
 
-    fun loadMovie(id: Int) {
+    fun loadMovie(movieId: Int) {
 
         viewModelScope.launch {
 
-            _movie.value = repository.getMovieById(id)
+            try {
 
+                val movie = repository.getMovieById(movieId)
+
+                _movie.value = movie
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+            }
         }
     }
 }

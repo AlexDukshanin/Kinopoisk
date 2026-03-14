@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.kinopoisk.data.model.Movie
 import com.example.kinopoisk.databinding.ItemMovieBinding
+import android.util.Log
 
 class MovieAdapter(
     private val onMovieClick: (Movie) -> Unit
@@ -21,6 +22,8 @@ class MovieAdapter(
         notifyDataSetChanged()
     }
 
+
+
     inner class MovieViewHolder(
         private val binding: ItemMovieBinding
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -32,6 +35,9 @@ class MovieAdapter(
             binding.posterImageView.load(movie.poster?.url)
 
             binding.root.setOnClickListener {
+
+                Log.d("MOVIE_CLICK", "clicked movie id = ${movie.id}")
+
                 onMovieClick(movie)
             }
         }
@@ -54,4 +60,6 @@ class MovieAdapter(
     }
 
     override fun getItemCount(): Int = movies.size
+
+
 }

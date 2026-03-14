@@ -63,4 +63,23 @@ class MovieViewModel @Inject constructor(
             }
         }
     }
+
+    fun loadMovie(movieId: Int) {
+
+        viewModelScope.launch {
+
+            try {
+
+                val movie = repository.getMovieById(movieId)
+
+                println("MOVIE LOADED: $movie")
+
+                _movies.value = listOf(movie)
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+            }
+        }
+    }
 }

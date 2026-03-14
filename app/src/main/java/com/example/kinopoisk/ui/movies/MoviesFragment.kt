@@ -1,6 +1,7 @@
 package com.example.kinopoisk.ui.movies
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 
 import androidx.fragment.app.Fragment
@@ -29,15 +30,17 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private val viewModel: MovieViewModel by viewModels()
 
-    val adapter = MovieAdapter { movie ->
+    private val adapter = MovieAdapter { movie ->
+
+        Log.d("NAVIGATION", "open movie ${movie.id}")
 
         val action =
             MoviesFragmentDirections
                 .actionMoviesFragmentToMovieDetailsFragment(movie.id)
 
         findNavController().navigate(action)
-
     }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
@@ -73,23 +76,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         }
     }
 
-    /*
-Функция открывает экран деталей фильма.
-Navigation передает movieId во второй Fragment.
-*/
-    private fun openMovieDetails(movieId: Int) {
 
-        val bundle = Bundle().apply {
-
-            putInt("movieId", movieId)
-
-        }
-
-        findNavController().navigate(
-            R.id.action_moviesFragment_to_movieDetailsFragment,
-            bundle
-        )
-    }
 
 
 //Настройка поиска
@@ -128,6 +115,7 @@ Navigation передает movieId во второй Fragment.
             }
         )
     }
+
 
 
 }
