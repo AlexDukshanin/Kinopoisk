@@ -1,14 +1,15 @@
-package com.example.kinopoisk.di
+package com.example.kinopoisk.data.di
 
 import android.content.Context
 import androidx.room.Room
-import com.example.kinopoisk.data.db.MovieDao
+import com.example.kinopoisk.data.db.FavoriteMovieDao
 import com.example.kinopoisk.data.db.MovieDatabase
+import com.example.kinopoisk.data.db.MovieDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 @Module
@@ -24,12 +25,23 @@ object DatabaseModule {
         return Room.databaseBuilder(
             context,
             MovieDatabase::class.java,
-            "movies_db"
+            "movie_database"
         ).build()
     }
 
     @Provides
-    fun provideMovieDao(database: MovieDatabase): MovieDao {
+    fun provideMovieDao(
+        database: MovieDatabase
+    ): MovieDao {
+
         return database.movieDao()
+    }
+
+    @Provides
+    fun provideFavoriteMovieDao(
+        database: MovieDatabase
+    ): FavoriteMovieDao {
+
+        return database.favoriteMovieDao()
     }
 }

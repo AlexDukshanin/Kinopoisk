@@ -34,6 +34,8 @@ Navigation Graph управляет переходами между экрана
 
     </fragment>
 
+
+
     <fragment
         android:id="@+id/movieDetailsFragment"
         android:name="com.example.kinopoisk.ui.details.MovieDetailsFragment"

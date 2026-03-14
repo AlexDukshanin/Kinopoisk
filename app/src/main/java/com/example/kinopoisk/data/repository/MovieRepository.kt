@@ -2,7 +2,7 @@ package com.example.kinopoisk.data.repository
 
 import com.example.kinopoisk.data.db.MovieEntity
 import com.example.kinopoisk.data.api.MovieApiService
-import com.example.kinopoisk.data.db.MovieDao
+import com.example.kinopoisk.data.db.FavoriteMovieDao
 import com.example.kinopoisk.data.mapper.toMovie
 import com.example.kinopoisk.data.mapper.toPoster
 import com.example.kinopoisk.data.model.Poster
@@ -11,6 +11,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
+
 /*
 Repository — слой между API и ViewModel.
 Здесь происходит преобразование DTO → Domain model.
@@ -18,7 +19,7 @@ Repository — слой между API и ViewModel.
 
 class MovieRepository @Inject constructor(
     private val api: MovieApiService,
-    private val movieDao: MovieDao
+    private val movieDao: FavoriteMovieDao
 ) {
 
     // Получить список фильмов
@@ -77,7 +78,7 @@ class MovieRepository @Inject constructor(
 
     fun getFavoriteMovies(): Flow<List<Movie>> {
 
-        return movieDao.getFavoriteMovies().map { movies ->
+        return movieDao.getAll().map { movies ->
 
             movies.map {
 
