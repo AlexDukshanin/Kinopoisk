@@ -2,7 +2,7 @@ package com.example.kinopoisk.data.mapper
 
 import android.R.attr.rating
 import com.example.kinopoisk.data.dto.MovieDto
-import com.example.kinopoisk.data.model.Movie
+import com.example.kinopoisk.domain.model.Movie
 
 /*
 Mapper отвечает за преобразование

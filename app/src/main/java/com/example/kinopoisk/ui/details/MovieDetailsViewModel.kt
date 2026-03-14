@@ -2,7 +2,7 @@ package com.example.kinopoisk.ui.details
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.kinopoisk.data.model.Movie
+import com.example.kinopoisk.domain.model.Movie
 import com.example.kinopoisk.data.repository.MovieRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

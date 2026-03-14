@@ -1,4 +1,6 @@
-package com.example.kinopoisk.data.model
+package com.example.kinopoisk.domain.model
+
+import com.example.kinopoisk.data.model.Poster
 
 data class Movie(
     val id: Int,
@@ -8,5 +10,4 @@ data class Movie(
     val description: String?,
     val poster: Poster?,
 
-)
-
+    )

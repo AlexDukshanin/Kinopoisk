@@ -4,7 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
-import com.example.kinopoisk.data.model.Movie
+import com.example.kinopoisk.domain.model.Movie
 import com.example.kinopoisk.databinding.ItemMovieBinding
 import android.util.Log
 
