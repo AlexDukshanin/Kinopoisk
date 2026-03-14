@@ -24,6 +24,17 @@ Navigation Graph управляет переходами между экрана
     </fragment>
 
     <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.kinopoisk.ui.favorites.FavoritesFragment"
+        android:label="Favorites">
+
+        <action
+            android:id="@+id/action_favoritesFragment_to_movieDetailsFragment"
+            app:destination="@id/movieDetailsFragment" />
+
+    </fragment>
+
+    <fragment
         android:id="@+id/movieDetailsFragment"
         android:name="com.example.kinopoisk.ui.details.MovieDetailsFragment"
         android:label="MovieDetails">

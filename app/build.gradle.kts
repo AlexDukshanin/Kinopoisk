@@ -95,6 +95,7 @@ dependencies {
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
+    implementation(libs.google.material)
     ksp(libs.room.compiler)
 
     // Hilt
@@ -105,4 +106,6 @@ dependencies {
     // Coil
 
     implementation(libs.coil)
+// Material Design
+    implementation(libs.material.v1110)
 }

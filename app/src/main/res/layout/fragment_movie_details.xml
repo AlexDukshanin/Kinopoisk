@@ -41,7 +41,7 @@
             android:id="@+id/buttonFavorite"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Добавить в избранное"
+            android:text="@string/add_to_favorites"
             android:layout_marginTop="16dp"/>
 
 
