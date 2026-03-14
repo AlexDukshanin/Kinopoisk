@@ -1,12 +1,10 @@
+package com.example.kinopoisk.data.db
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-
-// Данные для избранных фильмов
 @Entity(tableName = "favorite_movies")
 data class MovieEntity(
-
-
 
     @PrimaryKey
     val id: Int,

@@ -37,6 +37,8 @@ class MovieViewModel @Inject constructor(
 
                 val movies = repository.getMovies(currentPage)
 
+                android.util.Log.d("MOVIES_DEBUG", "Loaded movies = ${movies.size}")
+
                 _movies.value = _movies.value + movies
 
                 currentPage++

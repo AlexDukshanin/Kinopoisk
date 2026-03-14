@@ -44,10 +44,14 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
                 movie?.let {
 
                     binding.titleTextView.text = it.name
-                    binding.yearTextView.text = it.year.toString()
+                    binding.yearTextView.text = it.year?.toString() ?: "-"
+
+                    val rating = it.rating?.let { value ->
+                        String.format("%.1f", value)
+                    } ?: "-"
 
                     binding.ratingTextView.text =
-                        getString(R.string.rating_text, it.rating ?: "нет данных")
+                        getString(R.string.rating_text, rating)
 
                     binding.descriptionTextView.text = it.description
 

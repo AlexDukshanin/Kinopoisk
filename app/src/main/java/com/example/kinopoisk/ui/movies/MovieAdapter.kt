@@ -56,6 +56,8 @@ class MovieAdapter(
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
 
+
+
         holder.bind(movies[position])
     }
 

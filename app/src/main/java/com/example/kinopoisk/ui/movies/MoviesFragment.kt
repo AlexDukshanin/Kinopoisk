@@ -33,7 +33,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private val adapter = MovieAdapter { movie ->
 
-        Log.d("NAVIGATION", "open movie ${movie.id}")
+        Log.d("NAVIGATION_DEBUG", "open movie ${movie.id}")
 
         val action =
             MoviesFragmentDirections
@@ -54,6 +54,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         setupSearch()
 
         observeMovies()
+
+        viewModel.loadMovies()
     }
 
     private fun setupRecyclerView() {
@@ -102,7 +104,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
             viewModel.movies.collect { movies ->
 
-                Log.d("MOVIES", "movies size = ${movies.size}")
+                Log.d("MOVIES_DEBUG", "movies size = ${movies.size}")
 
                 adapter.submitList(movies)
             }
