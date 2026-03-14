@@ -8,6 +8,6 @@ data class Movie(
     val year: Int?,
     val rating: Double?,
     val description: String?,
-    val poster: Poster?,
+    val poster: Poster?
 
     )

@@ -4,13 +4,12 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import coil.load
 import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentMovieDetailsBinding
+import com.example.kinopoisk.domain.model.Movie
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
@@ -22,42 +21,39 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
     private val args: MovieDetailsFragmentArgs by navArgs()
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    private var currentMovie: Movie? = null
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         _binding = FragmentMovieDetailsBinding.bind(view)
 
-        val movieId = args.movieId
-
-        viewModel.loadMovie(movieId)
-
         observeMovie()
+
+        viewModel.loadMovie(args.movieId)
+
+        binding.buttonFavorite.setOnClickListener {
+            currentMovie?.let { movie ->
+                viewModel.addToFavorites(movie)
+            }
+        }
     }
 
     private fun observeMovie() {
 
-        viewLifecycleOwner.lifecycleScope.launch {
+        viewModel.movie.observe(viewLifecycleOwner) { movie ->
 
-            viewModel.movie.collect { movie ->
+            currentMovie = movie
 
-                movie?.let {
+            binding.titleTextView.text = movie.name ?: "Нет названия"
+            binding.yearTextView.text = movie.year?.toString() ?: "-"
 
-                    binding.titleTextView.text = it.name
-                    binding.yearTextView.text = it.year?.toString() ?: "-"
+            val rating = movie.rating?.let { String.format("%.1f", it) } ?: "-"
+            binding.ratingTextView.text = getString(R.string.rating_text, rating)
 
-                    val rating = it.rating?.let { value ->
-                        String.format("%.1f", value)
-                    } ?: "-"
+            binding.descriptionTextView.text = movie.description ?: "Описание отсутствует"
 
-                    binding.ratingTextView.text =
-                        getString(R.string.rating_text, rating)
-
-                    binding.descriptionTextView.text = it.description
-
-                    binding.posterImageView.load(it.poster?.url)
-                }
-            }
+            binding.posterImageView.load(movie.poster?.url)
         }
     }
 
@@ -65,6 +61,4 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         super.onDestroyView()
         _binding = null
     }
-
-
 }

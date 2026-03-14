@@ -28,12 +28,13 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
 
         _binding = FragmentFavoritesBinding.bind(view)
 
-        adapter = MovieAdapter { movie ->
 
-        }
+        adapter = MovieAdapter { movie -> }
+
+        binding.recyclerView.layoutManager =
+            GridLayoutManager(requireContext(), 2)
 
         binding.recyclerView.adapter = adapter
-        binding.recyclerView.layoutManager = GridLayoutManager(requireContext(), 2)
 
         observeFavorites()
 

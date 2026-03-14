@@ -25,9 +25,7 @@ class FavoritesViewModel @Inject constructor(
             repository.getFavoriteMovies().collect { favorites ->
 
                 _movies.value = favorites
-
             }
-
         }
     }
 }
