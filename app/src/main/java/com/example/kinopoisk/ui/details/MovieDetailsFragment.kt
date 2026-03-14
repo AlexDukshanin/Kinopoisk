@@ -45,6 +45,10 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
                     binding.titleTextView.text = it.name
                     binding.yearTextView.text = it.year.toString()
+
+                    binding.ratingTextView.text =
+                        getString(R.string.rating_text, it.rating ?: "нет данных")
+
                     binding.descriptionTextView.text = it.description
 
                     binding.posterImageView.load(it.poster?.url)
@@ -57,4 +61,6 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         super.onDestroyView()
         _binding = null
     }
+
+
 }

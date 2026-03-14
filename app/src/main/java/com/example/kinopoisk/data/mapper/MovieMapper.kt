@@ -1,5 +1,6 @@
 package com.example.kinopoisk.data.mapper
 
+import android.R.attr.rating
 import com.example.kinopoisk.data.dto.MovieDto
 import com.example.kinopoisk.data.model.Movie
 
@@ -17,6 +18,8 @@ fun MovieDto.toMovie(): Movie {
         name = name,
 
         year = year,
+
+        rating = rating.toDouble(),
 
         description = description,
 

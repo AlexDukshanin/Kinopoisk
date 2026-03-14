@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
 
-        android:queryHint="Поиск фильмов"/>
+        android:queryHint="@string/search_movies"/>
 
     <!-- Список фильмов -->
 

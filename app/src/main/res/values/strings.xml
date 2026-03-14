@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">kinopoisk</string>
+    <string name="app_name">Кинопоиск</string>
+    <string name="rating_text">Рейтинг: %1$s</string>
+    <string name="search_movies">Поиск фильмов</string>
 </resources>
