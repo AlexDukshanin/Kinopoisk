@@ -5,8 +5,11 @@ import com.example.kinopoisk.data.api.MovieApiService
 import com.example.kinopoisk.data.db.MovieDao
 import com.example.kinopoisk.data.mapper.toMovie
 import com.example.kinopoisk.data.mapper.toPoster
+import com.example.kinopoisk.data.model.Poster
 import com.example.kinopoisk.domain.model.Movie
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /*
 Repository — слой между API и ViewModel.
@@ -70,5 +73,23 @@ class MovieRepository @Inject constructor(
         )
 
         movieDao.insert(entity)
+    }
+
+    fun getFavoriteMovies(): Flow<List<Movie>> {
+
+        return movieDao.getFavoriteMovies().map { movies ->
+
+            movies.map {
+
+                Movie(
+                    id = it.id,
+                    name = it.name,
+                    year = it.year,
+                    rating = it.rating,
+                    description = null,
+                    poster = it.posterUrl?.let { url -> Poster(url) }
+                )
+            }
+        }
     }
 }

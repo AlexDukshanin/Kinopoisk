@@ -3,5 +3,7 @@
     <string name="app_name">Kinopoisk</string>
     <string name="rating_text">Rating: %1$s</string>
     <string name="search_movies">Search movies</string>
+    <string name="favorites">Favorites</string>
+    <string name="add_to_favorites">Add to favorites</string>
 
 </resources>
