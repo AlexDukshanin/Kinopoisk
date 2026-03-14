@@ -9,12 +9,14 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import android.util.Log
 
 @HiltViewModel
 class MovieViewModel @Inject constructor(
     private val repository: MovieRepository
 ) : ViewModel() {
+
+    private var currentPage = 1
+    private var isLoading = false
 
     private val _movies = MutableStateFlow<List<Movie>>(emptyList())
     val movies: StateFlow<List<Movie>> = _movies
@@ -23,23 +25,28 @@ class MovieViewModel @Inject constructor(
         loadMovies()
     }
 
-    private fun loadMovies() {
+    fun loadMovies() {
+
+        if (isLoading) return
 
         viewModelScope.launch {
 
             try {
 
-                val movies = repository.getMovies()
+                isLoading = true
 
-                Log.d("API_TEST", "movies size = ${movies.size}")
+                val movies = repository.getMovies(currentPage)
 
-                _movies.value = movies
+                _movies.value = _movies.value + movies
+
+                currentPage++
+
+                isLoading = false
 
             } catch (e: Exception) {
 
-                Log.e("API_TEST", "error = ${e.message}")
-
                 e.printStackTrace()
+                isLoading = false
             }
         }
     }
@@ -64,22 +71,6 @@ class MovieViewModel @Inject constructor(
         }
     }
 
-    fun loadMovie(movieId: Int) {
 
-        viewModelScope.launch {
 
-            try {
-
-                val movie = repository.getMovieById(movieId)
-
-                println("MOVIE LOADED: $movie")
-
-                _movies.value = listOf(movie)
-
-            } catch (e: Exception) {
-
-                e.printStackTrace()
-            }
-        }
-    }
 }

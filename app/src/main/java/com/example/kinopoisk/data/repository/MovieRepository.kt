@@ -15,11 +15,10 @@ class MovieRepository @Inject constructor(
 ) {
 
     // Получить список фильмов
-    suspend fun getMovies(): List<Movie> {
+    suspend fun getMovies(page: Int): List<Movie> {
 
-        val response = api.getMovies()
+        val response = api.getMovies(page = page)
 
-        // преобразуем DTO → Movie
         return response.docs.map { it.toMovie() }
     }
 

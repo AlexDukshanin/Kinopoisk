@@ -17,6 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import androidx.navigation.fragment.findNavController
 import android.widget.SearchView
+import androidx.recyclerview.widget.RecyclerView
 
 /*
 Fragment отображает список фильмов
@@ -53,16 +54,46 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         setupSearch()
 
         observeMovies()
-
-
     }
 
     private fun setupRecyclerView() {
 
         binding.moviesRecyclerView.layoutManager =
-            GridLayoutManager(requireContext(), 2)
+            GridLayoutManager(
+                requireContext(), 2
+            )
 
         binding.moviesRecyclerView.adapter = adapter
+
+        binding.moviesRecyclerView.setHasFixedSize(
+            true
+        )
+
+        binding.moviesRecyclerView.addOnScrollListener(
+            object : RecyclerView.OnScrollListener() {
+
+                override fun onScrolled(
+                    recyclerView: RecyclerView,
+                    dx: Int,
+                    dy: Int
+                ) {
+
+                    super.onScrolled(recyclerView, dx, dy)
+
+                    val layoutManager =
+                        recyclerView.layoutManager as GridLayoutManager
+
+                    val totalItems = layoutManager.itemCount
+                    val lastVisible = layoutManager.findLastVisibleItemPosition()
+
+                    if (lastVisible >= totalItems - 6) {
+
+                        viewModel.loadMovies()
+
+                    }
+                }
+            }
+        )
     }
 
     private fun observeMovies() {
@@ -71,17 +102,19 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
             viewModel.movies.collect { movies ->
 
+                Log.d("MOVIES", "movies size = ${movies.size}")
+
                 adapter.submitList(movies)
             }
         }
     }
 
 
-
-
 //Настройка поиска
 
     private fun setupSearch() {
+
+        binding.searchView.isIconified = false
 
         binding.searchView.setOnQueryTextListener(
 
@@ -90,9 +123,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                 override fun onQueryTextSubmit(query: String?): Boolean {
 
                     query?.let {
-
                         viewModel.searchMovies(it)
-
                     }
 
                     return true
@@ -103,9 +134,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                     newText?.let {
 
                         if (it.length > 2) {
-
                             viewModel.searchMovies(it)
-
                         }
 
                     }
@@ -116,6 +145,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         )
     }
 
-
-
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
