@@ -2,9 +2,8 @@ package com.example.kinopoisk.data.di
 
 import android.content.Context
 import androidx.room.Room
-import com.example.kinopoisk.data.db.FavoriteMovieDao
-import com.example.kinopoisk.data.db.MovieDatabase
 import com.example.kinopoisk.data.db.MovieDao
+import com.example.kinopoisk.data.db.MovieDatabase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -35,13 +34,5 @@ object DatabaseModule {
     ): MovieDao {
 
         return database.movieDao()
-    }
-
-    @Provides
-    fun provideFavoriteMovieDao(
-        database: MovieDatabase
-    ): FavoriteMovieDao {
-
-        return database.favoriteMovieDao()
     }
 }

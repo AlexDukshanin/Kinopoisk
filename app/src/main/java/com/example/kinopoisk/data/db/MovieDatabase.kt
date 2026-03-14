@@ -10,6 +10,4 @@ import androidx.room.RoomDatabase
 abstract class MovieDatabase : RoomDatabase() {
 
     abstract fun movieDao(): MovieDao
-
-    abstract fun favoriteMovieDao(): FavoriteMovieDao
 }

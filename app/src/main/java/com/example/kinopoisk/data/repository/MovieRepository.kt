@@ -1,28 +1,21 @@
 package com.example.kinopoisk.data.repository
 
-import com.example.kinopoisk.data.db.MovieEntity
 import com.example.kinopoisk.data.api.MovieApiService
-import com.example.kinopoisk.data.db.FavoriteMovieDao
+import com.example.kinopoisk.data.db.MovieDao
+import com.example.kinopoisk.data.db.MovieEntity
 import com.example.kinopoisk.data.mapper.toMovie
 import com.example.kinopoisk.data.mapper.toPoster
 import com.example.kinopoisk.data.model.Poster
 import com.example.kinopoisk.domain.model.Movie
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-
-
-/*
-Repository — слой между API и ViewModel.
-Здесь происходит преобразование DTO → Domain model.
-*/
+import javax.inject.Inject
 
 class MovieRepository @Inject constructor(
     private val api: MovieApiService,
-    private val movieDao: FavoriteMovieDao
+    private val movieDao: MovieDao
 ) {
 
-    // Получить список фильмов
     suspend fun getMovies(page: Int): List<Movie> {
 
         val response = api.getMovies(
@@ -31,8 +24,6 @@ class MovieRepository @Inject constructor(
             sortField = "rating.kp",
             sortType = "-1"
         )
-
-        android.util.Log.d("REPO_DEBUG", "API movies = ${response.docs.size}")
 
         return response.docs.map { movieDto ->
             Movie(
@@ -46,20 +37,24 @@ class MovieRepository @Inject constructor(
         }
     }
 
-    // Поиск фильмов по названию
     suspend fun searchMovies(query: String): List<Movie> {
 
         val response = api.searchMovies(query)
 
-        return response.docs.map { it.toMovie() }
+        return response.docs.map { movieDto ->
+            Movie(
+                id = movieDto.id,
+                name = movieDto.name,
+                year = movieDto.year,
+                description = movieDto.description,
+                rating = movieDto.rating?.kp,
+                poster = movieDto.poster?.toPoster()
+            )
+        }
     }
 
-    // Получить фильм по ID
     suspend fun getMovieById(id: Int): Movie {
-
-
         val movieDto = api.getMovieById(id)
-
         return movieDto.toMovie()
     }
 
@@ -78,7 +73,7 @@ class MovieRepository @Inject constructor(
 
     fun getFavoriteMovies(): Flow<List<Movie>> {
 
-        return movieDao.getAll().map { movies ->
+        return movieDao.getFavoriteMovies().map { movies ->
 
             movies.map {
 
