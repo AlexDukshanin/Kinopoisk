@@ -13,28 +13,29 @@ Repository — слой между API и ViewModel.
 class MovieRepository @Inject constructor(
     private val api: MovieApiService
 ) {
-//Получить список фильмов
+
+    // Получить список фильмов
     suspend fun getMovies(): List<Movie> {
 
         val response = api.getMovies()
 
-        // преобразуем DTO в модели приложения
+        // преобразуем DTO → Movie
         return response.docs.map { it.toMovie() }
     }
 
-
-//Поиск фильмов по названию
+    // Поиск фильмов по названию
     suspend fun searchMovies(query: String): List<Movie> {
 
         val response = api.searchMovies(query)
 
         return response.docs.map { it.toMovie() }
     }
-//Получить фильм по ID
+
+    // Получить фильм по ID
     suspend fun getMovieById(id: Int): Movie {
 
         val movieDto = api.getMovieById(id)
 
-        return MovieMapper.map(movieDto)
+        return movieDto.toMovie()
     }
 }
