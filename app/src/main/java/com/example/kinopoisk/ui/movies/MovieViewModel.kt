@@ -1,9 +1,11 @@
 package com.example.kinopoisk.ui.movies
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kinopoisk.domain.model.Movie
 import com.example.kinopoisk.data.repository.MovieRepository
+import com.example.kinopoisk.domain.model.MovieCategory
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -21,36 +23,25 @@ class MovieViewModel @Inject constructor(
     private val _movies = MutableStateFlow<List<Movie>>(emptyList())
     val movies: StateFlow<List<Movie>> = _movies
 
+    private val _category = MutableLiveData(MovieCategory.TOP)
+
     init {
         loadMovies()
     }
 
-    fun loadMovies() {
-
-        if (isLoading) return
+    fun loadMovies(page: Int = 1) {
 
         viewModelScope.launch {
 
-            try {
+            val movies = repository.getMovies(_category.value!!, page)
 
-                isLoading = true
-
-                val movies = repository.getMovies(currentPage)
-
-                android.util.Log.d("MOVIES_DEBUG", "Loaded movies = ${movies.size}")
-
-                _movies.value = _movies.value + movies
-
-                currentPage++
-
-                isLoading = false
-
-            } catch (e: Exception) {
-
-                e.printStackTrace()
-                isLoading = false
-            }
+            _movies.value = movies
         }
+    }
+
+    fun setCategory(category: MovieCategory) {
+        _category.value = category
+        loadMovies()
     }
 
 
