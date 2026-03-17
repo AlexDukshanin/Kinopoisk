@@ -7,6 +7,7 @@ import com.example.kinopoisk.data.mapper.toMovie
 import com.example.kinopoisk.data.mapper.toPoster
 import com.example.kinopoisk.data.model.Poster
 import com.example.kinopoisk.domain.model.Movie
+import com.example.kinopoisk.domain.model.MovieCategory
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -16,13 +17,19 @@ class MovieRepository @Inject constructor(
     private val movieDao: MovieDao
 ) {
 
-    suspend fun getMovies(page: Int): List<Movie> {
+    suspend fun getMovies(category: MovieCategory, page: Int): List<Movie> {
+
+        val (sortField, sortType) = when (category) {
+            MovieCategory.TOP -> "rating.kp" to "-1"
+            MovieCategory.POPULAR -> "votes.kp" to "-1"
+            MovieCategory.NEW -> "year" to "-1"
+        }
 
         val response = api.getMovies(
             page = page,
             limit = 20,
-            sortField = "rating.kp",
-            sortType = "-1"
+            sortField = sortField,
+            sortType = sortType
         )
 
         return response.docs.map { movieDto ->
