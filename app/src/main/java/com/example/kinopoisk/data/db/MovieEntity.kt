@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 data class MovieEntity(
 
     @PrimaryKey
-    val id: Int,
+    val id: Int?,
 
     val name: String?,
 

@@ -19,6 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import androidx.navigation.fragment.findNavController
 import android.widget.SearchView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kinopoisk.domain.model.MovieCategory
 
@@ -38,14 +39,15 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         Log.d("NAVIGATION_DEBUG", "open movie ${movie.id}")
 
-        val action =
-            MoviesFragmentDirections
-                .actionMoviesFragmentToMovieDetailsFragment(movie.id)
+        movie.id?.let { id ->
 
-        findNavController().navigate(action)
+            val action =
+                MoviesFragmentDirections
+                    .actionMoviesFragmentToMovieDetailsFragment(id)
+
+            findNavController().navigate(action)
+        }
     }
-
-
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -62,7 +64,21 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         observeMovies()
 
+        observeError()
+
         viewModel.loadMovies()
+    }
+
+    private fun observeError() {
+
+        viewModel.error.observe(viewLifecycleOwner) { message ->
+
+            Toast.makeText(
+                requireContext(),
+                message,
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     // 🔥 Spinner с категориями
@@ -138,7 +154,9 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
                     if (lastVisible >= totalItems - 6) {
 
-                        viewModel.loadMovies()
+                        recyclerView.post {
+                            viewModel.loadMovies()
+                        }
 
                     }
                 }
@@ -199,4 +217,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         super.onDestroyView()
         _binding = null
     }
+
+
 }
+

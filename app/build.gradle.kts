@@ -110,4 +110,5 @@ dependencies {
     implementation(libs.coil)
 // Material Design
     implementation(libs.material.v1110)
+    testImplementation(kotlin("test"))
 }

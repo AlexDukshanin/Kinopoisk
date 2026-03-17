@@ -11,7 +11,7 @@ DTO моделей из API в модели приложения.
 fun MovieDto.toMovie(): Movie {
 
     return Movie(
-        id = id,
+        id = id ?: kinopoiskId ?:0,
         name = name,
         year = year,
         rating = rating?.kp,

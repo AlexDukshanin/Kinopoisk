@@ -39,7 +39,7 @@ class FavoritesAdapter(
             binding.root.setOnClickListener {
 
                 val movie = Movie(
-                    id = movieEntity.id,
+                    id = movieEntity.id?:0,
                     name = movieEntity.name,
                     year = movieEntity.year,
                     description = null,

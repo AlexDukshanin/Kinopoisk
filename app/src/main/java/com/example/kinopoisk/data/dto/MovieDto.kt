@@ -5,6 +5,7 @@ package com.example.kinopoisk.data.dto
 
 data class MovieDto(
     val id: Int,
+    val kinopoiskId: Int?,
     val name: String?,
     val year: Int?,
     val description: String?,

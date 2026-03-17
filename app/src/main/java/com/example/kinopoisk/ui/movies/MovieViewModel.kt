@@ -1,5 +1,6 @@
 package com.example.kinopoisk.ui.movies
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -25,22 +26,48 @@ class MovieViewModel @Inject constructor(
 
     private val _category = MutableLiveData(MovieCategory.TOP)
 
+    private val _error = MutableLiveData<String>()
+    val error: LiveData<String> = _error
+
     init {
         loadMovies()
     }
 
-    fun loadMovies(page: Int = 1) {
+    fun loadMovies() {
+
+        if (isLoading) return
 
         viewModelScope.launch {
 
-            val movies = repository.getMovies(_category.value!!, page)
+            try {
 
-            _movies.value = movies
+                isLoading = true
+
+                val movies = repository.getMovies(
+                    _category.value ?: MovieCategory.TOP,
+                    currentPage
+                )
+
+                _movies.value = _movies.value + movies
+
+                currentPage++
+
+                isLoading = false
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+                isLoading = false
+            }
         }
     }
 
     fun setCategory(category: MovieCategory) {
+
         _category.value = category
+
+        currentPage = 1
+        _movies.value = emptyList()
+
         loadMovies()
     }
 
@@ -54,12 +81,15 @@ class MovieViewModel @Inject constructor(
 
                 val movies = repository.searchMovies(query)
 
-                _movies.value = movies
+                _movies.value += movies
 
-            } catch (e: Exception) {
+            }
 
-                e.printStackTrace()
+            catch (e: Exception) {
 
+                _error.value = "Превышен лимит API или ошибка сети"
+
+                isLoading = false
             }
         }
     }

@@ -29,7 +29,8 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
         adapter = FavoritesAdapter { movie ->
 
             val action =
-                FavoritesFragmentDirections.actionFavoritesFragmentToMovieDetailsFragment(movie.id)
+                FavoritesFragmentDirections
+                    .actionFavoritesFragmentToMovieDetailsFragment(movie.id)
 
             findNavController().navigate(action)
         }
@@ -38,9 +39,7 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
         binding.recyclerView.adapter = adapter
 
         viewModel.favorites.observe(viewLifecycleOwner) {
-
             adapter.submitList(it)
-
         }
     }
 

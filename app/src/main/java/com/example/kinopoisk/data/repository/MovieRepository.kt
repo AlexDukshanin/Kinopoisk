@@ -17,6 +17,7 @@ class MovieRepository @Inject constructor(
     private val movieDao: MovieDao
 ) {
 
+
     suspend fun getMovies(category: MovieCategory, page: Int): List<Movie> {
 
         val (sortField, sortType) = when (category) {
@@ -85,7 +86,7 @@ class MovieRepository @Inject constructor(
             movies.map {
 
                 Movie(
-                    id = it.id,
+                    id = it.id?:0,
                     name = it.name,
                     year = it.year,
                     rating = it.rating,
