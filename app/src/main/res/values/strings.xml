@@ -22,5 +22,7 @@
     <string name="add_to_collection">Добавить в подборку</string>
     <string name="added_to_collection">Добавлено в подборку</string>
     <string name="default_collection">Моя подборка</string>
+    <string name="collections">Подборки</string>
+    <string name="movies_count">%1$d фильмов</string>
 
 </resources>

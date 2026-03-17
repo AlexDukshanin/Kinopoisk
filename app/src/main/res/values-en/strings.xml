@@ -23,4 +23,6 @@
     <string name="add_to_collection">Add to collection</string>
     <string name="added_to_collection">Added to collection</string>
     <string name="default_collection">My collection</string>
+    <string name="collections">Collections</string>
+    <string name="movies_count">%1$d movies</string>
 </resources>
