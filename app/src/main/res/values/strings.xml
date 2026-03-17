@@ -3,6 +3,7 @@
     <string name="rating_text">Рейтинг: %1$s</string>
     <string name="search_movies">Поиск фильмов</string>
     <string name="favorites">Избранное</string>
+    <string name="favorite">Избранное</string>
     <string name="add_to_favorites">Добавить в избранное</string>
     <string name="movies">Фильмы</string>
     <string name="remove_from_favorites">Удалить из избранного</string>

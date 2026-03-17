@@ -4,6 +4,7 @@
     <string name="rating_text">Rating: %1$s</string>
     <string name="search_movies">Search movies</string>
     <string name="favorites">Favorites</string>
+    <string name="favorite">Избранное</string>
     <string name="add_to_favorites">Add to favorites</string>
     <string name="movies">Movies</string>
     <string name="remove_from_favorites">Remove from favorites</string>

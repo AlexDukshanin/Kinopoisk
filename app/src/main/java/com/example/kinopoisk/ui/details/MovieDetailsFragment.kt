@@ -76,10 +76,12 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
         viewModel.isFavorite.observe(viewLifecycleOwner) { isFav ->
 
-            // меняем текст кнопки
-            binding.buttonFavorite.text =
-                if (isFav) getString(R.string.remove_from_favorites)
-                else getString(R.string.add_to_favorites)
+            val icon = if (isFav)
+                R.drawable.ic_favorite
+            else
+                R.drawable.ic_favorite_border
+
+            binding.buttonFavorite.setImageResource(icon)
         }
     }
 
