@@ -3,6 +3,8 @@ package com.example.kinopoisk.ui.movies
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
 import androidx.navigation.fragment.findNavController
 import android.widget.SearchView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.kinopoisk.domain.model.MovieCategory
 
 /*
 Fragment отображает список фильмов
@@ -43,11 +46,15 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
     }
 
 
+
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
         super.onViewCreated(view, savedInstanceState)
 
         _binding = FragmentMoviesBinding.bind(view)
+
+        setupSpinner()
 
         setupRecyclerView()
 
@@ -57,6 +64,47 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         viewModel.loadMovies()
     }
+
+    // 🔥 Spinner с категориями
+    private fun setupSpinner() {
+
+        val categories = resources.getStringArray(R.array.movie_categories)
+
+        val spinnerAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            categories
+        )
+
+        spinnerAdapter.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+
+        binding.categorySpinner.adapter = spinnerAdapter
+
+        binding.categorySpinner.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: AdapterView<*>,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+
+                    val category = when (position) {
+                        0 -> MovieCategory.TOP
+                        1 -> MovieCategory.POPULAR
+                        else -> MovieCategory.NEW
+                    }
+
+                    viewModel.setCategory(category)
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {}
+            }
+    }
+
 
     private fun setupRecyclerView() {
 
