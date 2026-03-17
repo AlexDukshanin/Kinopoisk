@@ -44,6 +44,13 @@
             android:text="@string/add_to_favorites"
             android:layout_marginTop="16dp"/>
 
+        <Button
+            android:id="@+id/buttonShare"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Поделиться"
+            android:layout_marginTop="8dp"/>
+
 
         <TextView
             android:id="@+id/descriptionTextView"
