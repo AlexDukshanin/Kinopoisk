@@ -5,4 +5,9 @@
     <string name="favorites">Избранное</string>
     <string name="add_to_favorites">Добавить в избранное</string>
     <string name="movies">Фильмы</string>
+    <string name="remove_from_favorites">Удалить из избранного</string>
+    <string name="share">Поделиться</string>
+    <string name="share_via">Поделиться через</string>
+    <string name="no_title">Нет названия</string>
+    <string name="no_description">Описание отсутствует</string>
 </resources>

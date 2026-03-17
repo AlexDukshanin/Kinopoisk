@@ -48,7 +48,7 @@
             android:id="@+id/buttonShare"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Поделиться"
+            android:text="@string/share"
             android:layout_marginTop="8dp"/>
 
 

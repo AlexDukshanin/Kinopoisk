@@ -50,7 +50,7 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
                 type = "text/plain"
             }
 
-            startActivity(Intent.createChooser(intent, "Поделиться через"))
+            startActivity(Intent.createChooser(intent, getString(R.string.share_via)))
         }
     }
 
@@ -58,13 +58,14 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
         viewModel.movie.observe(viewLifecycleOwner) { movie ->
 
-            binding.titleTextView.text = movie.name ?: "Нет названия"
+            binding.titleTextView.text = movie.name ?: getString(R.string.no_title)
             binding.yearTextView.text = movie.year?.toString() ?: "-"
 
             val rating = movie.rating?.let { String.format("%.1f", it) } ?: "-"
             binding.ratingTextView.text = getString(R.string.rating_text, rating)
 
-            binding.descriptionTextView.text = movie.description ?: "Описание отсутствует"
+            binding.descriptionTextView.text =
+                movie.description ?: getString(R.string.no_description)
 
             binding.posterImageView.load(movie.poster?.url)
         }
@@ -76,8 +77,8 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
             // меняем текст кнопки
             binding.buttonFavorite.text =
-                if (isFav) "Удалить из избранного"
-                else "Добавить в избранное"
+                if (isFav) getString(R.string.remove_from_favorites)
+                else getString(R.string.add_to_favorites)
         }
     }
 
