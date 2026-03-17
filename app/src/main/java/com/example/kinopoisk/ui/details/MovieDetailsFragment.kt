@@ -9,6 +9,7 @@ import coil.load
 import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentMovieDetailsBinding
 import dagger.hilt.android.AndroidEntryPoint
+import android.content.Intent
 
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
@@ -31,6 +32,25 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
         binding.buttonFavorite.setOnClickListener {
             viewModel.toggleFavorite()
+        }
+
+        binding.buttonShare.setOnClickListener {
+
+            val movie = viewModel.movie.value ?: return@setOnClickListener
+
+            val shareText = """
+        Смотри фильм: ${movie.name}
+        Год: ${movie.year ?: "-"}
+        Рейтинг: ${movie.rating ?: "-"}
+    """.trimIndent()
+
+            val intent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, shareText)
+                type = "text/plain"
+            }
+
+            startActivity(Intent.createChooser(intent, "Поделиться через"))
         }
     }
 
