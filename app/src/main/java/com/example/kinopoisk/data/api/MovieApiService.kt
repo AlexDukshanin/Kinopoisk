@@ -38,6 +38,7 @@ interface MovieApiService {
 @GET("v1.4/movie/search")
     suspend fun searchMovies(
 
+
         @Query("query") query: String,
 
         @Query("limit") limit: Int = 20,
@@ -46,9 +47,10 @@ interface MovieApiService {
 
     ): MoviesResponseDto
 
-    // НОВЫЙ метод
+
+    //Новый метод
     @GET("v1.4/movie/{id}")
     suspend fun getMovieById(
         @Path("id") id: Int
-    ): MovieDto
+    ): MovieDto//
 }

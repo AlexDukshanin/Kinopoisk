@@ -88,4 +88,12 @@ class MovieRepository @Inject constructor(
             }
         }
     }
+
+    suspend fun removeFromFavorites(movieId: Int) {
+        movieDao.deleteById(movieId)
+    }
+
+    suspend fun isFavorite(movieId: Int): Boolean {
+        return movieDao.isFavorite(movieId)
+    }
 }

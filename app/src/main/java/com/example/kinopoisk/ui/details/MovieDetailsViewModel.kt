@@ -18,21 +18,34 @@ class MovieDetailsViewModel @Inject constructor(
     private val _movie = MutableLiveData<Movie>()
     val movie: LiveData<Movie> = _movie
 
-    fun loadMovie(id: Int) {
+    private val _isFavorite = MutableLiveData<Boolean>()
+    val isFavorite: LiveData<Boolean> = _isFavorite
 
+    fun loadMovie(id: Int) {
         viewModelScope.launch {
 
             val movie = repository.getMovieById(id)
-
             _movie.value = movie
+
+            // сразу проверяем избранное
+            _isFavorite.value = repository.isFavorite(id)
         }
     }
 
-    fun addToFavorites(movie: Movie) {
+    fun toggleFavorite() {
+        val movie = _movie.value ?: return
 
         viewModelScope.launch {
-            repository.addToFavorites(movie)
-        }
 
+            val isFav = repository.isFavorite(movie.id)
+
+            if (isFav) {
+                repository.removeFromFavorites(movie.id)
+            } else {
+                repository.addToFavorites(movie)
+            }
+
+            _isFavorite.value = !isFav
+        }
     }
 }

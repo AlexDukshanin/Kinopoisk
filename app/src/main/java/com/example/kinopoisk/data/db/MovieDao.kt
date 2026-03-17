@@ -17,4 +17,10 @@ interface MovieDao {
 
     @Query("SELECT * FROM favorite_movies WHERE id = :movieId")
     suspend fun getMovieById(movieId: Int): MovieEntity?
+
+    @Query("DELETE FROM favorite_movies WHERE id = :movieId")
+    suspend fun deleteById(movieId: Int)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favorite_movies WHERE id = :movieId)")
+    suspend fun isFavorite(movieId: Int): Boolean
 }

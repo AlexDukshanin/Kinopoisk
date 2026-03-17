@@ -8,7 +8,6 @@ import androidx.navigation.fragment.navArgs
 import coil.load
 import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentMovieDetailsBinding
-import com.example.kinopoisk.domain.model.Movie
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -18,10 +17,7 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
     private val binding get() = _binding!!
 
     private val viewModel: MovieDetailsViewModel by viewModels()
-
     private val args: MovieDetailsFragmentArgs by navArgs()
-
-    private var currentMovie: Movie? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -29,21 +25,18 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         _binding = FragmentMovieDetailsBinding.bind(view)
 
         observeMovie()
+        observeFavorite()
 
         viewModel.loadMovie(args.movieId)
 
         binding.buttonFavorite.setOnClickListener {
-            currentMovie?.let { movie ->
-                viewModel.addToFavorites(movie)
-            }
+            viewModel.toggleFavorite()
         }
     }
 
     private fun observeMovie() {
 
         viewModel.movie.observe(viewLifecycleOwner) { movie ->
-
-            currentMovie = movie
 
             binding.titleTextView.text = movie.name ?: "Нет названия"
             binding.yearTextView.text = movie.year?.toString() ?: "-"
@@ -54,6 +47,17 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
             binding.descriptionTextView.text = movie.description ?: "Описание отсутствует"
 
             binding.posterImageView.load(movie.poster?.url)
+        }
+    }
+
+    private fun observeFavorite() {
+
+        viewModel.isFavorite.observe(viewLifecycleOwner) { isFav ->
+
+            // меняем текст кнопки
+            binding.buttonFavorite.text =
+                if (isFav) "Удалить из избранного"
+                else "Добавить в избранное"
         }
     }
 
