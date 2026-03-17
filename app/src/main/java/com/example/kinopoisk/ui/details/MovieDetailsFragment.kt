@@ -38,11 +38,12 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
             val movie = viewModel.movie.value ?: return@setOnClickListener
 
-            val shareText = """
-        Смотри фильм: ${movie.name}
-        Год: ${movie.year ?: "-"}
-        Рейтинг: ${movie.rating ?: "-"}
-    """.trimIndent()
+            val shareText = getString(
+                R.string.share_text,
+                movie.name ?: "-",
+                movie.year?.toString() ?: "-",
+                movie.rating?.toString() ?: "-"
+            )
 
             val intent = Intent().apply {
                 action = Intent.ACTION_SEND

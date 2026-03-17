@@ -10,4 +10,8 @@
     <string name="share_via">Поделиться через</string>
     <string name="no_title">Нет названия</string>
     <string name="no_description">Описание отсутствует</string>
+    <string name="share_text">
+    Смотри фильм🎬: %1$s\nГод📅: %2$s\nРейтинг⭐: %3$s
+    </string>
+
 </resources>
