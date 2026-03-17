@@ -12,6 +12,6 @@
     <string name="no_title">No title</string>
     <string name="no_description">No description</string>
     <string name="share_text">
-    Watch this movie: %1$s\nYear: %2$s\nRating: %3$s
+    Watch this movie🎬: %1$s\nYear📅: %2$s\nRating⭐: %3$s
 </string>
 </resources>
