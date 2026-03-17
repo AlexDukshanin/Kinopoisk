@@ -31,6 +31,20 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         viewModel.loadMovie(args.movieId)
 
         binding.buttonFavorite.setOnClickListener {
+
+            //  анимация
+            binding.buttonFavorite.animate()
+                .scaleX(1.3f)
+                .scaleY(1.3f)
+                .setDuration(150)
+                .withEndAction {
+                    binding.buttonFavorite.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(150)
+                }
+
+            // логика избранного
             viewModel.toggleFavorite()
         }
 
@@ -82,6 +96,15 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
                 R.drawable.ic_favorite_border
 
             binding.buttonFavorite.setImageResource(icon)
+
+            val desc = if (isFav)
+                getString(R.string.remove_from_favorites)
+            else
+                getString(R.string.add_to_favorites)
+
+            binding.buttonFavorite.contentDescription = desc
+
+
         }
     }
 
