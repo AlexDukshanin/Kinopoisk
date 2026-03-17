@@ -48,4 +48,17 @@ class MovieDetailsViewModel @Inject constructor(
             _isFavorite.value = !isFav
         }
     }
+
+
+
+    fun addToCollection(movie: Movie) {
+
+        viewModelScope.launch {
+
+
+            val collectionId = repository.createCollection("Моя подборка")
+
+            repository.addMovieToCollection(collectionId, movie)
+        }
+    }
 }

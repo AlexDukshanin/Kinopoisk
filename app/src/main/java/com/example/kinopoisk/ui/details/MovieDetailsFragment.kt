@@ -10,6 +10,7 @@ import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentMovieDetailsBinding
 import dagger.hilt.android.AndroidEntryPoint
 import android.content.Intent
+import android.widget.Toast
 
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
@@ -31,6 +32,16 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         viewModel.loadMovie(args.movieId)
 
         binding.buttonFavorite.setOnClickListener {
+
+            val movie = viewModel.movie.value ?: return@setOnClickListener
+
+            viewModel.addToCollection(movie)
+
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.added_to_collection),
+                Toast.LENGTH_SHORT
+            ).show()
 
             //  анимация
             binding.buttonFavorite.animate()
@@ -67,6 +78,8 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
             startActivity(Intent.createChooser(intent, getString(R.string.share_via)))
         }
+
+
     }
 
     private fun observeMovie() {
@@ -112,4 +125,6 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         super.onDestroyView()
         _binding = null
     }
+
+
 }

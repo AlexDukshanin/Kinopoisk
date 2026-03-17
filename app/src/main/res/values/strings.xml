@@ -19,5 +19,8 @@
         <item>🔥Популярные</item>
         <item>🆕Новые</item>
     </string-array>
+    <string name="add_to_collection">Добавить в подборку</string>
+    <string name="added_to_collection">Добавлено в подборку</string>
+    <string name="default_collection">Моя подборка</string>
 
 </resources>

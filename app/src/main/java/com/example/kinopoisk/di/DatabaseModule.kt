@@ -2,6 +2,7 @@ package com.example.kinopoisk.data.di
 
 import android.content.Context
 import androidx.room.Room
+import com.example.kinopoisk.data.db.CollectionDao
 import com.example.kinopoisk.data.db.MovieDao
 import com.example.kinopoisk.data.db.MovieDatabase
 import dagger.Module
@@ -34,5 +35,10 @@ object DatabaseModule {
     ): MovieDao {
 
         return database.movieDao()
+    }
+
+    @Provides
+    fun provideCollectionDao(database: MovieDatabase): CollectionDao {
+        return database.collectionDao()
     }
 }

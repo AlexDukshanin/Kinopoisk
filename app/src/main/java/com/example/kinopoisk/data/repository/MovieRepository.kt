@@ -1,6 +1,9 @@
 package com.example.kinopoisk.data.repository
 
 import com.example.kinopoisk.data.api.MovieApiService
+import com.example.kinopoisk.data.db.CollectionDao
+import com.example.kinopoisk.data.db.CollectionEntity
+import com.example.kinopoisk.data.db.CollectionMovieCrossRef
 import com.example.kinopoisk.data.db.MovieDao
 import com.example.kinopoisk.data.db.MovieEntity
 import com.example.kinopoisk.data.mapper.toMovie
@@ -14,7 +17,10 @@ import javax.inject.Inject
 
 class MovieRepository @Inject constructor(
     private val api: MovieApiService,
-    private val movieDao: MovieDao
+    private val movieDao: MovieDao,
+    private val collectionDao: CollectionDao
+
+
 ) {
 
 
@@ -86,7 +92,7 @@ class MovieRepository @Inject constructor(
             movies.map {
 
                 Movie(
-                    id = it.id?:0,
+                    id = it.id ?: 0,
                     name = it.name,
                     year = it.year,
                     rating = it.rating,
@@ -104,4 +110,36 @@ class MovieRepository @Inject constructor(
     suspend fun isFavorite(movieId: Int): Boolean {
         return movieDao.isFavorite(movieId)
     }
+
+    suspend fun createCollection(name: String): Int {
+        return collectionDao.insertCollection(
+            CollectionEntity(name = name)
+        ).toInt()
+    }
+
+    suspend fun addMovieToCollection(collectionId: Int, movie: Movie) {
+
+        // сначала сохраняем фильм (если его нет)
+        movieDao.insert(
+            MovieEntity(
+                id = movie.id,
+                name = movie.name,
+                posterUrl = movie.poster?.url,
+                year = movie.year,
+                rating = movie.rating
+            )
+        )
+
+        // потом связь
+        collectionDao.insertCrossRef(
+            CollectionMovieCrossRef(
+                collectionId = collectionId,
+                movieId = movie.id
+            )
+        )
+    }
+
+    fun getCollections() = collectionDao.getCollections()
+
+
 }
