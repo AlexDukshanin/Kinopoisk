@@ -203,8 +203,9 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
                         if (it.length > 2) {
                             viewModel.searchMovies(it)
+                        } else if (it.isEmpty()) {
+                            viewModel.loadMovies() // вернуть список
                         }
-
                     }
 
                     return true

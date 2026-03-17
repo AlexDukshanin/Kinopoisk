@@ -79,16 +79,19 @@ class MovieViewModel @Inject constructor(
 
             try {
 
+                isLoading = true
+
                 val movies = repository.searchMovies(query)
 
-                _movies.value += movies
+                currentPage = 1
 
-            }
+                _movies.value = movies
 
-            catch (e: Exception) {
+                isLoading = false
 
-                _error.value = "Превышен лимит API или ошибка сети"
+            } catch (e: Exception) {
 
+                _error.value = "Ошибка поиска"
                 isLoading = false
             }
         }
