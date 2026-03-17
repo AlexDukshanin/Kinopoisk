@@ -13,5 +13,10 @@
     <string name="no_description">No description</string>
     <string name="share_text">
     Watch this movie🎬: %1$s\nYear📅: %2$s\nRating⭐: %3$s
-</string>
+    </string>
+    <string-array name="movie_categories">
+        <item>Top</item>
+        <item>Popular</item>
+        <item>New</item>
+    </string-array>
 </resources>
