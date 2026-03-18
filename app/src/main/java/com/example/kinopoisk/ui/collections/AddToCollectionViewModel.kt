@@ -2,6 +2,7 @@ package com.example.kinopoisk.ui.collections
 
 import androidx.lifecycle.*
 import com.example.kinopoisk.data.repository.MovieRepository
+import com.example.kinopoisk.domain.model.Movie
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -15,7 +16,11 @@ class AddToCollectionViewModel @Inject constructor(
     private val _collections = MutableLiveData<List<CollectionUi>>()
     val collections: LiveData<List<CollectionUi>> = _collections
 
-    fun load(movieId: Int) {
+    private var currentMovie: Movie? = null
+
+    fun load(movie: Movie) {
+        currentMovie = movie
+
         viewModelScope.launch {
 
             val collections = repository.getCollections().first()
@@ -23,7 +28,7 @@ class AddToCollectionViewModel @Inject constructor(
             val result = collections.map { col ->
 
                 val isSelected = repository
-                    .isMovieInCollection(col.collection.id, movieId)
+                    .isMovieInCollection(col.collection.id, movie.id)
 
                 CollectionUi(
                     id = col.collection.id,
@@ -36,26 +41,32 @@ class AddToCollectionViewModel @Inject constructor(
         }
     }
 
-    fun toggle(movieId: Int, collection: CollectionUi) {
+    fun toggle(collection: CollectionUi) {
+
+        val movie = currentMovie ?: return
+
         viewModelScope.launch {
 
             if (collection.isSelected) {
-                repository.removeMovieFromCollection(collection.id, movieId)
+                repository.removeMovieFromCollection(collection.id, movie.id)
             } else {
-                repository.addMovieToCollection(collection.id, movieId)
+                repository.addMovieToCollection(collection.id, movie)
             }
 
-            load(movieId)
+            load(movie)
         }
     }
 
-    fun createCollection(name: String, movieId: Int) {
+    fun createCollection(name: String) {
+
+        val movie = currentMovie ?: return
+
         viewModelScope.launch {
 
             val id = repository.createCollection(name)
-            repository.addMovieToCollection(id, movieId)
+            repository.addMovieToCollection(id, movie)
 
-            load(movieId)
+            load(movie)
         }
     }
 }

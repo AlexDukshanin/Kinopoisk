@@ -34,5 +34,11 @@ interface CollectionDao {
 """)
     suspend fun deleteCrossRef(collectionId: Int, movieId: Int)
 
+    @Query("DELETE FROM collections WHERE id = :id")
+    suspend fun deleteCollection(id: Int)
+
+    @Query("UPDATE collections SET name = :name WHERE id = :id")
+    suspend fun renameCollection(id: Int, name: String)
+
 
 }

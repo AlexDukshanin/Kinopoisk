@@ -11,6 +11,7 @@ import com.example.kinopoisk.databinding.FragmentMovieDetailsBinding
 import dagger.hilt.android.AndroidEntryPoint
 import android.content.Intent
 import android.widget.Toast
+import com.example.kinopoisk.ui.collections.AddToCollectionDialog
 
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
@@ -73,7 +74,7 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
             val movie = viewModel.movie.value ?: return@setOnClickListener
 
-            AddToCollectionDialog.newInstance(movie.id)
+            AddToCollectionDialog.newInstance(movie)
                 .show(parentFragmentManager, "collections_dialog")
         }
 

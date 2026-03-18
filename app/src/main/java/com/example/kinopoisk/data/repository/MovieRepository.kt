@@ -93,10 +93,6 @@ class MovieRepository @Inject constructor(
         )
     }
 
-    /*suspend fun removeFromFavorites(movieId: Int) {
-        movieDao.deleteById(movieId)
-    }*/
-
     suspend fun removeFromFavorites(movieId: Int) {
         movieDao.removeFromFavorites(movieId)
     }
@@ -122,7 +118,7 @@ class MovieRepository @Inject constructor(
 
     suspend fun addMovieToCollection(collectionId: Int, movie: Movie) {
 
-        // сначала сохраняем фильм (если его нет)
+        // сохраняем фильм
         movieDao.insert(
             MovieEntity(
                 id = movie.id,
@@ -133,7 +129,7 @@ class MovieRepository @Inject constructor(
             )
         )
 
-        // потом связь
+        // создаем связь
         collectionDao.insertCrossRef(
             CollectionMovieCrossRef(
                 collectionId = collectionId,
