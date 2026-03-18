@@ -29,8 +29,7 @@ interface CollectionDao {
     suspend fun isMovieInCollection(collectionId: Int, movieId: Int): Boolean
 
     @Query("""
-    DELETE FROM CollectionMovieCrossRef
-    WHERE collectionId = :collectionId AND movieId = :movieId
+    DELETE FROM CollectionMovieCrossRef WHERE collectionId = :collectionId AND movieId = :movieId
 """)
     suspend fun deleteCrossRef(collectionId: Int, movieId: Int)
 
@@ -39,6 +38,10 @@ interface CollectionDao {
 
     @Query("UPDATE collections SET name = :name WHERE id = :id")
     suspend fun renameCollection(id: Int, name: String)
+
+
+
+
 
 
 }

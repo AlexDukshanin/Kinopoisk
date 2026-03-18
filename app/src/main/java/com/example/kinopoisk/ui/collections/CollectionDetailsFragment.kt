@@ -11,6 +11,7 @@ import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentCollectionDetailsBinding
 import com.example.kinopoisk.ui.movies.MovieAdapter
 import dagger.hilt.android.AndroidEntryPoint
+import android.app.AlertDialog
 
 @AndroidEntryPoint
 class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details) {
@@ -28,7 +29,20 @@ class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details)
 
         _binding = FragmentCollectionDetailsBinding.bind(view)
 
-        adapter = MovieAdapter { }
+        adapter = MovieAdapter(
+            onClick = { },
+            onLongClick = { movie ->
+
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Удалить фильм?")
+                    .setMessage("Удалить \"${movie.name}\"?")
+                    .setPositiveButton("Да") { _, _ ->
+                        viewModel.removeMovie(args.collectionId, movie.id)
+                    }
+                    .setNegativeButton("Нет", null)
+                    .show()
+            }
+        )
 
         binding.recyclerView.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.recyclerView.adapter = adapter

@@ -1,5 +1,6 @@
 package com.example.kinopoisk.ui.favorites
 
+import android.R.attr.onClick
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -8,7 +9,7 @@ import com.example.kinopoisk.databinding.ItemMovieBinding
 import com.example.kinopoisk.domain.model.Movie
 
 class FavoritesAdapter(
-    private val onMovieClick: (Movie) -> Unit
+    private val onClick: (Movie) -> Unit
 ) : RecyclerView.Adapter<FavoritesAdapter.FavoriteViewHolder>() {
 
     private val movies = mutableListOf<Movie>()
@@ -35,7 +36,7 @@ class FavoritesAdapter(
             binding.posterImageView.load(movie.poster?.url)
 
             binding.root.setOnClickListener {
-                onMovieClick(movie)
+                onClick(movie)
             }
         }
     }

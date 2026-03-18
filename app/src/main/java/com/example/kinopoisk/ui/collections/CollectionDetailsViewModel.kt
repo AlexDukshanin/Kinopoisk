@@ -20,4 +20,15 @@ class CollectionDetailsViewModel @Inject constructor(
             _collection.value = repository.getCollectionById(id)
         }
     }
+
+    fun load(collectionId: Int) {
+        loadCollection(collectionId)
+    }
+
+    fun removeMovie(collectionId: Int, movieId: Int) {
+        viewModelScope.launch {
+            repository.removeMovieFromCollection(collectionId, movieId)
+            load(collectionId)
+        }
+    }
 }

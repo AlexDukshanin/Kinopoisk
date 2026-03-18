@@ -1,5 +1,6 @@
 package com.example.kinopoisk.ui.movies
 
+import android.R.attr.onClick
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -9,8 +10,11 @@ import com.example.kinopoisk.databinding.ItemMovieBinding
 import android.util.Log
 
 class MovieAdapter(
-    private val onMovieClick: (Movie) -> Unit
+    private val onClick: (Movie) -> Unit,
+    private val onLongClick: ((Movie) -> Unit)? = null
 ) : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
+
+
 
     private val movies = mutableListOf<Movie>()
 
@@ -38,7 +42,7 @@ class MovieAdapter(
 
                 Log.d("MOVIE_CLICK", "clicked movie id = ${movie.id}")
 
-                onMovieClick(movie)
+                onClick(movie)
             }
         }
     }
@@ -56,9 +60,16 @@ class MovieAdapter(
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
 
+        val movie = movies[position]
 
+        holder.itemView.setOnLongClickListener(null)
 
-        holder.bind(movies[position])
+        holder.itemView.setOnLongClickListener {
+            onLongClick?.invoke(movie)
+            true
+        }
+
+        holder.bind(movie)
     }
 
     override fun getItemCount(): Int = movies.size

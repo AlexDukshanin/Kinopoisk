@@ -1,9 +1,11 @@
 package com.example.kinopoisk.ui.movies
 
+import android.content.Context
 import android.os.Bundle
 import android.os.Parcelable
 import android.util.Log
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 
@@ -41,19 +43,21 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private var currentCategory: MovieCategory? = null
 
-    private val adapter = MovieAdapter { movie ->
+    private val adapter = MovieAdapter(
+        onClick = { movie ->
 
-        Log.d("NAVIGATION_DEBUG", "open movie ${movie.id}")
+            Log.d("NAVIGATION_DEBUG", "open movie ${movie.id}")
 
-        movie.id?.let { id ->
+            movie.id.let { id ->
 
-            val action =
-                MoviesFragmentDirections
-                    .actionMoviesFragmentToMovieDetailsFragment(id)
+                val action =
+                    MoviesFragmentDirections
+                        .actionMoviesFragmentToMovieDetailsFragment(id)
 
-            findNavController().navigate(action)
+                findNavController().navigate(action)
+            }
         }
-    }
+    )
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -239,6 +243,17 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                 }
             }
         )
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        binding.searchView.clearFocus()
+
+        val imm = requireContext()
+            .getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+
+        imm.hideSoftInputFromWindow(binding.searchView.windowToken, 0)
     }
 
     override fun onPause() {

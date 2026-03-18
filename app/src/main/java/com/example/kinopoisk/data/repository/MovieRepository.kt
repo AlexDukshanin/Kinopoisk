@@ -169,5 +169,13 @@ class MovieRepository @Inject constructor(
         collectionDao.deleteCrossRef(collectionId, movieId)
     }
 
+    suspend fun renameCollection(id: Int, newName: String) {
+        collectionDao.renameCollection(id, newName)
+    }
+
+    suspend fun deleteCollection(id: Int) {
+        collectionDao.deleteCollection(id)
+    }
+
 
 }
