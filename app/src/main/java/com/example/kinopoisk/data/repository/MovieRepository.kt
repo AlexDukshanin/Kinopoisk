@@ -109,7 +109,8 @@ class MovieRepository @Inject constructor(
 
         val collections = collectionDao.getCollections().first()
 
-        val existing = collections.find { it.collection.name.trim().equals(name.trim(), ignoreCase = true) }
+        val existing =
+            collections.find { it.collection.name.trim().equals(name.trim(), ignoreCase = true) }
 
         return if (existing != null) {
             existing.collection.id
@@ -156,10 +157,21 @@ class MovieRepository @Inject constructor(
         }
     }
 
+
     fun getCollections() = collectionDao.getCollections()
 
     suspend fun getCollectionById(id: Int) =
-        collectionDao.getCollectionById(id)
+        collectionDao
+            .getCollectionById(id)
+
+
+    suspend fun isMovieInCollection(collectionId: Int, movieId: Int): Boolean {
+        return collectionDao.isMovieInCollection(collectionId, movieId)
+    }
+
+    suspend fun removeMovieFromCollection(collectionId: Int, movieId: Int) {
+        collectionDao.deleteCrossRef(collectionId, movieId)
+    }
 
 
 }

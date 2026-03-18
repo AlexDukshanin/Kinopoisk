@@ -73,17 +73,8 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
             val movie = viewModel.movie.value ?: return@setOnClickListener
 
-            viewModel.addToCollection(movie)
-
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.added_to_collection),
-                Toast.LENGTH_SHORT
-            ).show()
-
-            // 👇 ВОТ ЭТО ЧИНИТ ТВОЙ БАГ
-            binding.buttonAddToCollection.text =
-                getString(R.string.added_to_collection)
+            AddToCollectionDialog.newInstance(movie.id)
+                .show(parentFragmentManager, "collections_dialog")
         }
 
 

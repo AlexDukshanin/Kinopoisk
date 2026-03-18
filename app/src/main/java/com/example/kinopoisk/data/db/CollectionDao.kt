@@ -19,4 +19,20 @@ interface CollectionDao {
     @Transaction
     @Query("SELECT * FROM collections WHERE id = :id")
     suspend fun getCollectionById(id: Int): CollectionWithMovies
+
+    @Query("""
+    SELECT EXISTS(
+        SELECT 1 FROM CollectionMovieCrossRef
+        WHERE collectionId = :collectionId AND movieId = :movieId
+    )
+""")
+    suspend fun isMovieInCollection(collectionId: Int, movieId: Int): Boolean
+
+    @Query("""
+    DELETE FROM CollectionMovieCrossRef
+    WHERE collectionId = :collectionId AND movieId = :movieId
+""")
+    suspend fun deleteCrossRef(collectionId: Int, movieId: Int)
+
+
 }
