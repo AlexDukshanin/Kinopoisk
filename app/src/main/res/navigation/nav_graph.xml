@@ -47,4 +47,24 @@ Navigation Graph управляет переходами между экрана
 
     </fragment>
 
+    <fragment
+        android:id="@+id/collectionsFragment"
+        android:name="com.example.kinopoisk.ui.collections.CollectionsFragment"
+        android:label="@string/collections">
+
+        <action
+            android:id="@+id/action_collectionsFragment_to_collectionDetailsFragment"
+            app:destination="@id/collectionDetailsFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/collectionDetailsFragment"
+        android:name="com.example.kinopoisk.ui.collections.CollectionDetailsFragment"
+        android:label="@string/collection_details">
+
+        <argument
+            android:name="collectionId"
+            app:argType="integer" />
+    </fragment>
+
 </navigation>

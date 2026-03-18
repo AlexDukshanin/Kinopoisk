@@ -32,18 +32,9 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         viewModel.loadMovie(args.movieId)
 
         binding.buttonFavorite.setOnClickListener {
+            viewModel.toggleFavorite()
 
-            val movie = viewModel.movie.value ?: return@setOnClickListener
-
-            viewModel.addToCollection(movie)
-
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.added_to_collection),
-                Toast.LENGTH_SHORT
-            ).show()
-
-            //  анимация
+            // анимация ❤️
             binding.buttonFavorite.animate()
                 .scaleX(1.3f)
                 .scaleY(1.3f)
@@ -54,9 +45,6 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
                         .scaleY(1f)
                         .setDuration(150)
                 }
-
-            // логика избранного
-            viewModel.toggleFavorite()
         }
 
         binding.buttonShare.setOnClickListener {
@@ -77,6 +65,23 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
             }
 
             startActivity(Intent.createChooser(intent, getString(R.string.share_via)))
+        }
+
+        binding.buttonAddToCollection.setOnClickListener {
+
+            val movie = viewModel.movie.value ?: return@setOnClickListener
+
+            viewModel.addToCollection(movie)
+
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.added_to_collection),
+                Toast.LENGTH_SHORT
+            ).show()
+
+            // 👇 ВОТ ЭТО ЧИНИТ ТВОЙ БАГ
+            binding.buttonAddToCollection.text =
+                getString(R.string.added_to_collection)
         }
 
 

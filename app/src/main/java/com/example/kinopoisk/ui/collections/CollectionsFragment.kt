@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentCollectionsBinding
@@ -25,7 +26,14 @@ class CollectionsFragment : Fragment(R.layout.fragment_collections) {
         _binding = FragmentCollectionsBinding.bind(view)
 
         adapter = CollectionsAdapter { collection ->
-            // потом откроем детали
+
+            val action =
+                CollectionsFragmentDirections
+                    .actionCollectionsFragmentToCollectionDetailsFragment(
+                        collection.collection.id
+                    )
+
+            findNavController().navigate(action)
         }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())

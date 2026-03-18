@@ -12,4 +12,9 @@
         android:icon="@drawable/ic_star"
         android:title="@string/favorites"/>
 
+    <item
+        android:id="@+id/collectionsFragment"
+        android:icon="@drawable/ic_collection"
+        android:title="@string/collections" />
+
 </menu>

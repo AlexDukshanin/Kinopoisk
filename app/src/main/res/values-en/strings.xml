@@ -25,4 +25,7 @@
     <string name="default_collection">My collection</string>
     <string name="collections">Collections</string>
     <string name="movies_count">%1$d movies</string>
+    <string name="collection_details">Collection</string>
+    <string name="share_collection">Share collection</string>
+    <string name="collection_share_title">Collection: %1$s</string>
 </resources>

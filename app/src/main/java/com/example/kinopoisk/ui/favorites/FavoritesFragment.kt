@@ -38,8 +38,8 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
-        viewModel.favorites.observe(viewLifecycleOwner) {
-            adapter.submitList(it)
+        viewModel.favoriteMovies.observe(viewLifecycleOwner) { movies ->
+            adapter.submitList(movies)
         }
     }
 

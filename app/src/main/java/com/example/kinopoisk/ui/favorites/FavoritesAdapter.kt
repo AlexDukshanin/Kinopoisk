@@ -4,8 +4,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
-import com.example.kinopoisk.data.db.MovieEntity
-import com.example.kinopoisk.data.model.Poster
 import com.example.kinopoisk.databinding.ItemMovieBinding
 import com.example.kinopoisk.domain.model.Movie
 
@@ -13,9 +11,9 @@ class FavoritesAdapter(
     private val onMovieClick: (Movie) -> Unit
 ) : RecyclerView.Adapter<FavoritesAdapter.FavoriteViewHolder>() {
 
-    private val movies = mutableListOf<MovieEntity>()
+    private val movies = mutableListOf<Movie>()
 
-    fun submitList(list: List<MovieEntity>?) {
+    fun submitList(list: List<Movie>?) {
 
         movies.clear()
 
@@ -30,23 +28,13 @@ class FavoritesAdapter(
         private val binding: ItemMovieBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(movieEntity: MovieEntity) {
+        fun bind(movie: Movie) {
 
-            binding.titleTextView.text = movieEntity.name ?: "Нет названия"
+            binding.titleTextView.text = movie.name ?: "Нет названия"
 
-            binding.posterImageView.load(movieEntity.posterUrl)
+            binding.posterImageView.load(movie.poster?.url)
 
             binding.root.setOnClickListener {
-
-                val movie = Movie(
-                    id = movieEntity.id?:0,
-                    name = movieEntity.name,
-                    year = movieEntity.year,
-                    description = null,
-                    rating = movieEntity.rating,
-                    poster = movieEntity.posterUrl?.let { Poster(it) }
-                )
-
                 onMovieClick(movie)
             }
         }

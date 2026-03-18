@@ -1,13 +1,14 @@
 package com.example.kinopoisk.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "favorite_movies")
+@Entity(tableName = "movies")
 data class MovieEntity(
 
     @PrimaryKey
-    val id: Int?,
+    val id: Int,
 
     val name: String?,
 
@@ -17,3 +18,6 @@ data class MovieEntity(
 
     val rating: Double?
 )
+
+@ColumnInfo(name = "isFavorite")
+val isFavorite: Boolean = false

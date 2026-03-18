@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.kinopoisk.data.repository.MovieRepository
 import com.example.kinopoisk.domain.model.Movie
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -52,9 +53,7 @@ class MovieDetailsViewModel @Inject constructor(
 
 
     fun addToCollection(movie: Movie) {
-
         viewModelScope.launch {
-
 
             val collectionId = repository.createCollection("Моя подборка")
 

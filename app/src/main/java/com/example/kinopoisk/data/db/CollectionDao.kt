@@ -9,7 +9,7 @@ interface CollectionDao {
     @Insert
     suspend fun insertCollection(collection: CollectionEntity): Long
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertCrossRef(crossRef: CollectionMovieCrossRef)
 
     @Transaction

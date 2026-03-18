@@ -24,5 +24,8 @@
     <string name="default_collection">Моя подборка</string>
     <string name="collections">Подборки</string>
     <string name="movies_count">%1$d фильмов</string>
+    <string name="collection_details">Подборка</string>
+    <string name="share_collection">Поделиться подборкой</string>
+    <string name="collection_share_title">Подборка: %1$s</string>
 
 </resources>
