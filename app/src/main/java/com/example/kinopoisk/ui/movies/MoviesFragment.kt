@@ -35,6 +35,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private val viewModel: MovieViewModel by viewModels()
 
+    private var scrollPosition = 0
+
     private val adapter = MovieAdapter { movie ->
 
         Log.d("NAVIGATION_DEBUG", "open movie ${movie.id}")
@@ -56,6 +58,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         _binding = FragmentMoviesBinding.bind(view)
 
+        view.clearFocus()
+
         setupSpinner()
 
         setupRecyclerView()
@@ -66,8 +70,12 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         observeError()
 
-        viewModel.loadMovies()
+
+
+        /*viewModel.loadMovies()*/
     }
+
+
 
     private fun observeError() {
 
@@ -173,6 +181,12 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                 Log.d("MOVIES_DEBUG", "movies size = ${movies.size}")
 
                 adapter.submitList(movies)
+
+                binding.moviesRecyclerView.post {
+                    (binding.moviesRecyclerView.layoutManager as GridLayoutManager)
+                        .scrollToPosition(scrollPosition)
+                }
+
             }
         }
     }
@@ -183,6 +197,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
     private fun setupSearch() {
 
         binding.searchView.isIconified = false
+
+        binding.searchView.clearFocus()
 
         binding.searchView.setOnQueryTextListener(
 
@@ -204,7 +220,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                         if (it.length > 2) {
                             viewModel.searchMovies(it)
                         } else if (it.isEmpty()) {
-                            viewModel.loadMovies() // вернуть список
+                            viewModel.restoreMovies()
                         }
                     }
 
@@ -214,10 +230,19 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         )
     }
 
+    override fun onPause() {
+        super.onPause()
+
+        val layoutManager = binding.moviesRecyclerView.layoutManager as GridLayoutManager
+        scrollPosition = layoutManager.findFirstVisibleItemPosition()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
+
+
 
 
 }

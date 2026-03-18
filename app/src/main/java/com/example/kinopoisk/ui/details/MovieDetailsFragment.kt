@@ -24,6 +24,8 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        view.clearFocus()
+
         _binding = FragmentMovieDetailsBinding.bind(view)
 
         observeMovie()

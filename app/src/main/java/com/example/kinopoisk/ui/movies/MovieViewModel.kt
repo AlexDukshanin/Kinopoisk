@@ -29,6 +29,8 @@ class MovieViewModel @Inject constructor(
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
+    private var cachedMovies: List<Movie> = emptyList()
+
     init {
         loadMovies()
     }
@@ -36,6 +38,8 @@ class MovieViewModel @Inject constructor(
     fun loadMovies() {
 
         if (isLoading) return
+
+        if (_movies.value.isNotEmpty() && currentPage == 1) return
 
         viewModelScope.launch {
 
@@ -48,7 +52,9 @@ class MovieViewModel @Inject constructor(
                     currentPage
                 )
 
-                _movies.value = _movies.value + movies
+                val updatedList = _movies.value + movies
+                _movies.value = updatedList
+                cachedMovies = updatedList
 
                 currentPage++
 
@@ -94,6 +100,13 @@ class MovieViewModel @Inject constructor(
                 _error.value = "Ошибка поиска"
                 isLoading = false
             }
+        }
+    }
+
+    fun restoreMovies() {
+
+        if (cachedMovies.isNotEmpty()) {
+            _movies.value = cachedMovies
         }
     }
 
