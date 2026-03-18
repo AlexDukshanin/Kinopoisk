@@ -1,6 +1,7 @@
 package com.example.kinopoisk.ui.movies
 
 import android.os.Bundle
+import android.os.Parcelable
 import android.util.Log
 import android.view.View
 import android.widget.AdapterView
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 import androidx.navigation.fragment.findNavController
 import android.widget.SearchView
 import android.widget.Toast
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kinopoisk.domain.model.MovieCategory
 
@@ -35,9 +37,9 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private val viewModel: MovieViewModel by viewModels()
 
-    private var scrollPosition = 0
+    private var recyclerState: Parcelable? = null
 
-    private var shouldRestoreScroll = true
+    private var currentCategory: MovieCategory? = null
 
     private val adapter = MovieAdapter { movie ->
 
@@ -124,6 +126,10 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                         else -> MovieCategory.NEW
                     }
 
+                    // 👉 если категория та же — ничего не делаем
+                    if (currentCategory == category) return
+
+                    currentCategory = category
                     viewModel.setCategory(category)
                 }
 
@@ -140,10 +146,6 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
             )
 
         binding.moviesRecyclerView.adapter = adapter
-
-        binding.moviesRecyclerView.setHasFixedSize(
-            true
-        )
 
         binding.moviesRecyclerView.addOnScrollListener(
             object : RecyclerView.OnScrollListener() {
@@ -178,19 +180,24 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            viewModel.movies.collect { movies ->
+            viewLifecycleOwner.repeatOnLifecycle(
+                androidx.lifecycle.Lifecycle.State.STARTED
+            ) {
 
-                Log.d("MOVIES_DEBUG", "movies size = ${movies.size}")
+                viewModel.movies.collect { movies ->
 
-                adapter.submitList(movies)
+                    Log.d("MOVIES_DEBUG", "movies size = ${movies.size}")
 
-                binding.moviesRecyclerView.post {
-                    (binding.moviesRecyclerView.layoutManager as GridLayoutManager)
-                        .scrollToPosition(scrollPosition)
+                    adapter.submitList(movies)
+
+                    recyclerState?.let { state ->
+                        binding.moviesRecyclerView.post {
+                            binding.moviesRecyclerView.layoutManager
+                                ?.onRestoreInstanceState(state)
+                        }
+                        recyclerState = null
+                    }
                 }
-
-                shouldRestoreScroll =false
-
             }
         }
     }
@@ -237,10 +244,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
     override fun onPause() {
         super.onPause()
 
-        val layoutManager = binding.moviesRecyclerView.layoutManager as GridLayoutManager
-        scrollPosition = layoutManager.findFirstVisibleItemPosition()
-
-        shouldRestoreScroll = true
+        recyclerState = binding.moviesRecyclerView.layoutManager?.onSaveInstanceState()
     }
 
     override fun onDestroyView() {
