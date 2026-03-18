@@ -37,6 +37,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
     private var scrollPosition = 0
 
+    private var shouldRestoreScroll = true
+
     private val adapter = MovieAdapter { movie ->
 
         Log.d("NAVIGATION_DEBUG", "open movie ${movie.id}")
@@ -187,6 +189,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                         .scrollToPosition(scrollPosition)
                 }
 
+                shouldRestoreScroll =false
+
             }
         }
     }
@@ -235,6 +239,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
 
         val layoutManager = binding.moviesRecyclerView.layoutManager as GridLayoutManager
         scrollPosition = layoutManager.findFirstVisibleItemPosition()
+
+        shouldRestoreScroll = true
     }
 
     override fun onDestroyView() {
