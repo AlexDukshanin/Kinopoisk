@@ -155,8 +155,17 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
     }
 
     private fun setupSearch() {
-        binding.searchView.isIconified = false
-        binding.searchView.clearFocus()
+        binding.searchView.setIconifiedByDefault(false)
+        binding.searchView.post {
+            binding.searchView.clearFocus()
+            hideKeyboard()
+        }
+
+        binding.searchView.setOnQueryTextFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                hideKeyboard()
+            }
+        }
 
         binding.searchView.setOnQueryTextListener(
             object : SearchView.OnQueryTextListener {
@@ -165,6 +174,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
                     searchJob?.cancel()
                     viewModel.searchMovies(query.orEmpty())
                     binding.searchView.clearFocus()
+                    hideKeyboard()
                     return true
                 }
 
@@ -189,15 +199,20 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         )
     }
 
-    override fun onResume() {
-        super.onResume()
-
-        binding.searchView.clearFocus()
-
+    private fun hideKeyboard() {
         val imm = requireContext()
             .getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
 
         imm.hideSoftInputFromWindow(binding.searchView.windowToken, 0)
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        binding.root.post {
+            binding.searchView.clearFocus()
+            hideKeyboard()
+        }
     }
 
     override fun onPause() {

@@ -21,13 +21,9 @@ class MovieRepository @Inject constructor(
     private val api: MovieApiService,
     private val movieDao: MovieDao,
     private val collectionDao: CollectionDao
-
-
 ) {
 
-
     suspend fun getMovies(category: MovieCategory, page: Int): List<Movie> {
-
         val (sortField, sortType) = when (category) {
             MovieCategory.TOP -> "rating.kp" to "-1"
             MovieCategory.POPULAR -> "votes.kp" to "-1"
@@ -54,7 +50,6 @@ class MovieRepository @Inject constructor(
     }
 
     suspend fun searchMovies(query: String): List<Movie> {
-
         val response = api.searchMovies(query)
 
         return response.docs.map { movieDto ->
@@ -75,8 +70,6 @@ class MovieRepository @Inject constructor(
     }
 
     suspend fun addToFavorites(movie: Movie) {
-
-        // сохраняем фильм в кэш
         movieDao.insert(
             MovieEntity(
                 id = movie.id,
@@ -87,10 +80,7 @@ class MovieRepository @Inject constructor(
             )
         )
 
-        // добавляем в избранное
-        movieDao.addToFavorites(
-            FavoriteMovieEntity(movieId = movie.id)
-        )
+        movieDao.addToFavorites(FavoriteMovieEntity(movieId = movie.id))
     }
 
     suspend fun removeFromFavorites(movieId: Int) {
@@ -102,23 +92,22 @@ class MovieRepository @Inject constructor(
     }
 
     suspend fun createCollection(name: String): Int {
-
+        val normalizedName = name.trim()
         val collections = collectionDao.getCollections().first()
 
-        val existing =
-            collections.find { it.collection.name.trim().equals(name.trim(), ignoreCase = true) }
+        val existing = collections.find {
+            it.collection.name.trim().equals(normalizedName, ignoreCase = true)
+        }
 
         return if (existing != null) {
             existing.collection.id
         } else {
-            val newCollection = CollectionEntity(name = name)
+            val newCollection = CollectionEntity(name = normalizedName)
             collectionDao.insertCollection(newCollection).toInt()
         }
     }
 
     suspend fun addMovieToCollection(collectionId: Int, movie: Movie) {
-
-        // сохраняем фильм
         movieDao.insert(
             MovieEntity(
                 id = movie.id,
@@ -129,7 +118,6 @@ class MovieRepository @Inject constructor(
             )
         )
 
-        // создаем связь
         collectionDao.insertCrossRef(
             CollectionMovieCrossRef(
                 collectionId = collectionId,
@@ -153,13 +141,9 @@ class MovieRepository @Inject constructor(
         }
     }
 
-
     fun getCollections() = collectionDao.getCollections()
 
-    suspend fun getCollectionById(id: Int) =
-        collectionDao
-            .getCollectionById(id)
-
+    suspend fun getCollectionById(id: Int) = collectionDao.getCollectionById(id)
 
     suspend fun isMovieInCollection(collectionId: Int, movieId: Int): Boolean {
         return collectionDao.isMovieInCollection(collectionId, movieId)
@@ -170,12 +154,11 @@ class MovieRepository @Inject constructor(
     }
 
     suspend fun renameCollection(id: Int, newName: String) {
-        collectionDao.renameCollection(id, newName)
+        collectionDao.renameCollection(id, newName.trim())
     }
 
     suspend fun deleteCollection(id: Int) {
+        collectionDao.deleteCrossRefsByCollectionId(id)
         collectionDao.deleteCollection(id)
     }
-
-
 }

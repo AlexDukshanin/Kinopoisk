@@ -1,5 +1,6 @@
 package com.example.kinopoisk.ui.favorites
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -8,6 +9,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentFavoritesBinding
+import com.example.kinopoisk.domain.model.Movie
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -21,19 +23,22 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
     private lateinit var adapter: FavoritesAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-
         super.onViewCreated(view, savedInstanceState)
 
         _binding = FragmentFavoritesBinding.bind(view)
 
-        adapter = FavoritesAdapter { movie ->
+        adapter = FavoritesAdapter(
+            onClick = { movie ->
+                val action =
+                    FavoritesFragmentDirections
+                        .actionFavoritesFragmentToMovieDetailsFragment(movie.id)
 
-            val action =
-                FavoritesFragmentDirections
-                    .actionFavoritesFragmentToMovieDetailsFragment(movie.id)
-
-            findNavController().navigate(action)
-        }
+                findNavController().navigate(action)
+            },
+            onLongClick = { movie ->
+                showDeleteFavoriteDialog(movie)
+            }
+        )
 
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
@@ -41,6 +46,22 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
         viewModel.favoriteMovies.observe(viewLifecycleOwner) { movies ->
             adapter.submitList(movies)
         }
+    }
+
+    private fun showDeleteFavoriteDialog(movie: Movie) {
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.remove_from_favorites)
+            .setMessage(
+                getString(
+                    R.string.remove_from_favorites_message,
+                    movie.name ?: getString(R.string.no_title)
+                )
+            )
+            .setPositiveButton(R.string.delete) { _, _ ->
+                viewModel.removeFromFavorites(movie.id)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     override fun onDestroyView() {

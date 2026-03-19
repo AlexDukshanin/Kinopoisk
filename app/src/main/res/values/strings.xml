@@ -32,9 +32,15 @@
     <string name="new_collection_title">Новая подборка</string>
     <string name="create">Создать</string>
     <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
     <string name="collection_name_hint">Введите название подборки</string>
+    <string name="rename_collection">Переименовать подборку</string>
+    <string name="delete_collection">Удалить подборку</string>
     <string name="delete_movie_title">Удалить фильм?</string>
     <string name="delete_movie_message">Удалить "%1$s" из подборки?</string>
+    <string name="delete_collection_message">Удалить подборку "%1$s"?</string>
+    <string name="remove_from_favorites_message">Удалить "%1$s" из избранного?</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
     <string name="movies_load_error">Не удалось загрузить список фильмов</string>

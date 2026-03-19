@@ -1,14 +1,16 @@
 package com.example.kinopoisk.ui.collections
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kinopoisk.R
-import com.example.kinopoisk.databinding.ItemCollectionBinding
 import com.example.kinopoisk.data.db.CollectionWithMovies
+import com.example.kinopoisk.databinding.ItemCollectionBinding
 
 class CollectionsAdapter(
-    private val onClick: (CollectionWithMovies) -> Unit
+    private val onClick: (CollectionWithMovies) -> Unit,
+    private val onLongClick: (CollectionWithMovies) -> Unit
 ) : RecyclerView.Adapter<CollectionsAdapter.CollectionViewHolder>() {
 
     private val items = mutableListOf<CollectionWithMovies>()
@@ -24,9 +26,8 @@ class CollectionsAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: CollectionWithMovies) {
-
             binding.titleTextView.text = item.collection.name
-                binding.countTextView.text = binding.root.context.getString(
+            binding.countTextView.text = binding.root.context.getString(
                 R.string.movies_count,
                 item.movies.size
             )
@@ -34,6 +35,13 @@ class CollectionsAdapter(
             binding.root.setOnClickListener {
                 onClick(item)
             }
+
+            binding.root.setOnLongClickListener(
+                View.OnLongClickListener {
+                    onLongClick(item)
+                    true
+                }
+            )
         }
     }
 

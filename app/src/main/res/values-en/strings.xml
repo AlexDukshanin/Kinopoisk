@@ -33,9 +33,15 @@
     <string name="new_collection_title">New collection</string>
     <string name="create">Create</string>
     <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
     <string name="collection_name_hint">Enter collection name</string>
+    <string name="rename_collection">Rename collection</string>
+    <string name="delete_collection">Delete collection</string>
     <string name="delete_movie_title">Delete movie?</string>
     <string name="delete_movie_message">Delete "%1$s" from the collection?</string>
+    <string name="delete_collection_message">Delete collection "%1$s"?</string>
+    <string name="remove_from_favorites_message">Remove "%1$s" from favorites?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="movies_load_error">Failed to load movies</string>
