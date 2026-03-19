@@ -1,10 +1,10 @@
 package com.example.kinopoisk.ui.favorites
 
-import android.R.attr.onClick
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
+import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.ItemMovieBinding
 import com.example.kinopoisk.domain.model.Movie
 
@@ -15,13 +15,8 @@ class FavoritesAdapter(
     private val movies = mutableListOf<Movie>()
 
     fun submitList(list: List<Movie>?) {
-
         movies.clear()
-
-        list?.let {
-            movies.addAll(it)
-        }
-
+        list?.let(movies::addAll)
         notifyDataSetChanged()
     }
 
@@ -30,8 +25,8 @@ class FavoritesAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(movie: Movie) {
-
-            binding.titleTextView.text = movie.name ?: "Нет названия"
+            binding.titleTextView.text =
+                movie.name ?: binding.root.context.getString(R.string.no_title)
 
             binding.posterImageView.load(movie.poster?.url)
 
@@ -42,7 +37,6 @@ class FavoritesAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FavoriteViewHolder {
-
         val binding = ItemMovieBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,

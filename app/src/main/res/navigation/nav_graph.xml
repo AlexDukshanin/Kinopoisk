@@ -1,21 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!--
-Navigation Graph управляет переходами между экранами приложения
--->
-
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-
     android:id="@+id/nav_graph"
     app:startDestination="@id/moviesFragment">
-
-    <!-- Главный экран со списком фильмов -->
 
     <fragment
         android:id="@+id/moviesFragment"
         android:name="com.example.kinopoisk.ui.movies.MoviesFragment"
-        android:label="Movies">
+        android:label="@string/movies">
 
         <action
             android:id="@+id/action_moviesFragment_to_movieDetailsFragment"
@@ -26,7 +18,7 @@ Navigation Graph управляет переходами между экрана
     <fragment
         android:id="@+id/favoritesFragment"
         android:name="com.example.kinopoisk.ui.favorites.FavoritesFragment"
-        android:label="Favorites">
+        android:label="@string/favorites">
 
         <action
             android:id="@+id/action_favoritesFragment_to_movieDetailsFragment"
@@ -34,12 +26,10 @@ Navigation Graph управляет переходами между экрана
 
     </fragment>
 
-
-
     <fragment
         android:id="@+id/movieDetailsFragment"
         android:name="com.example.kinopoisk.ui.details.MovieDetailsFragment"
-        android:label="MovieDetails">
+        android:label="@string/movie_details">
 
         <argument
             android:name="movieId"
@@ -54,7 +44,8 @@ Navigation Graph управляет переходами между экрана
 
         <action
             android:id="@+id/action_collectionsFragment_to_collectionDetailsFragment"
-            app:destination="@id/collectionDetailsFragment"/>
+            app:destination="@id/collectionDetailsFragment" />
+
     </fragment>
 
     <fragment
@@ -62,9 +53,14 @@ Navigation Graph управляет переходами между экрана
         android:name="com.example.kinopoisk.ui.collections.CollectionDetailsFragment"
         android:label="@string/collection_details">
 
+        <action
+            android:id="@+id/action_collectionDetailsFragment_to_movieDetailsFragment"
+            app:destination="@id/movieDetailsFragment" />
+
         <argument
             android:name="collectionId"
             app:argType="integer" />
+
     </fragment>
 
 </navigation>

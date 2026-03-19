@@ -4,6 +4,7 @@ import android.os.Parcelable
 import com.example.kinopoisk.data.model.Poster
 import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class Movie(
     val id: Int,
     val name: String?,
@@ -11,5 +12,4 @@ data class Movie(
     val rating: Double?,
     val description: String?,
     val poster: Poster?
-
-    ): Parcelable
+) : Parcelable

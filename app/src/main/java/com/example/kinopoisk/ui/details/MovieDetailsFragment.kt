@@ -1,17 +1,17 @@
 package com.example.kinopoisk.ui.details
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
 import coil.load
 import com.example.kinopoisk.R
 import com.example.kinopoisk.databinding.FragmentMovieDetailsBinding
-import dagger.hilt.android.AndroidEntryPoint
-import android.content.Intent
-import android.widget.Toast
 import com.example.kinopoisk.ui.collections.AddToCollectionDialog
+import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
@@ -31,13 +31,13 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
 
         observeMovie()
         observeFavorite()
+        observeError()
 
         viewModel.loadMovie(args.movieId)
 
         binding.buttonFavorite.setOnClickListener {
             viewModel.toggleFavorite()
 
-            // анимация ❤️
             binding.buttonFavorite.animate()
                 .scaleX(1.3f)
                 .scaleY(1.3f)
@@ -51,12 +51,11 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         }
 
         binding.buttonShare.setOnClickListener {
-
             val movie = viewModel.movie.value ?: return@setOnClickListener
 
             val shareText = getString(
                 R.string.share_text,
-                movie.name ?: "-",
+                movie.name ?: getString(R.string.no_title),
                 movie.year?.toString() ?: "-",
                 movie.rating?.toString() ?: "-"
             )
@@ -71,20 +70,15 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         }
 
         binding.buttonAddToCollection.setOnClickListener {
-
             val movie = viewModel.movie.value ?: return@setOnClickListener
 
             AddToCollectionDialog.newInstance(movie)
                 .show(parentFragmentManager, "collections_dialog")
         }
-
-
     }
 
     private fun observeMovie() {
-
         viewModel.movie.observe(viewLifecycleOwner) { movie ->
-
             binding.titleTextView.text = movie.name ?: getString(R.string.no_title)
             binding.yearTextView.text = movie.year?.toString() ?: "-"
 
@@ -99,24 +93,28 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
     }
 
     private fun observeFavorite() {
-
         viewModel.isFavorite.observe(viewLifecycleOwner) { isFav ->
-
-            val icon = if (isFav)
+            val icon = if (isFav) {
                 R.drawable.ic_favorite
-            else
+            } else {
                 R.drawable.ic_favorite_border
+            }
 
             binding.buttonFavorite.setImageResource(icon)
 
-            val desc = if (isFav)
+            val desc = if (isFav) {
                 getString(R.string.remove_from_favorites)
-            else
+            } else {
                 getString(R.string.add_to_favorites)
+            }
 
             binding.buttonFavorite.contentDescription = desc
+        }
+    }
 
-
+    private fun observeError() {
+        viewModel.errorMessageRes.observe(viewLifecycleOwner) { messageRes ->
+            Toast.makeText(requireContext(), getString(messageRes), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -124,6 +122,4 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         super.onDestroyView()
         _binding = null
     }
-
-
 }

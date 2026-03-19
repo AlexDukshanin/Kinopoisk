@@ -11,13 +11,11 @@
     <string name="share_via">Поделиться через</string>
     <string name="no_title">Нет названия</string>
     <string name="no_description">Описание отсутствует</string>
-    <string name="share_text">
-    Смотри фильм🎬: %1$s\nГод📅: %2$s\nРейтинг⭐: %3$s
-    </string>
+    <string name="share_text">Смотри фильм: %1$s\nГод: %2$s\nРейтинг: %3$s</string>
     <string-array name="movie_categories">
-        <item>⭐Топ</item>
-        <item>🔥Популярные</item>
-        <item>🆕Новые</item>
+        <item>Топ</item>
+        <item>Популярные</item>
+        <item>Новые</item>
     </string-array>
     <string name="add_to_collection">Добавить в подборку</string>
     <string name="added_to_collection">Добавлено в подборку</string>
@@ -25,7 +23,22 @@
     <string name="collections">Подборки</string>
     <string name="movies_count">%1$d фильмов</string>
     <string name="collection_details">Подборка</string>
+    <string name="movie_details">О фильме</string>
     <string name="share_collection">Поделиться подборкой</string>
     <string name="collection_share_title">Подборка: %1$s</string>
-
+    <string name="dialog_add_to_collection_title">Добавить в подборку</string>
+    <string name="create_new_collection">Создать новую подборку</string>
+    <string name="done">Готово</string>
+    <string name="new_collection_title">Новая подборка</string>
+    <string name="create">Создать</string>
+    <string name="cancel">Отмена</string>
+    <string name="collection_name_hint">Введите название подборки</string>
+    <string name="delete_movie_title">Удалить фильм?</string>
+    <string name="delete_movie_message">Удалить "%1$s" из подборки?</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="movies_load_error">Не удалось загрузить список фильмов</string>
+    <string name="search_error">Не удалось выполнить поиск</string>
+    <string name="movie_load_error">Не удалось загрузить информацию о фильме</string>
+    <string name="favorite_update_error">Не удалось обновить избранное</string>
 </resources>

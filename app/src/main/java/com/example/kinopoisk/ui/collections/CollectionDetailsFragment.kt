@@ -1,17 +1,21 @@
 package com.example.kinopoisk.ui.collections
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.kinopoisk.R
+import com.example.kinopoisk.data.db.CollectionWithMovies
+import com.example.kinopoisk.data.model.Poster
 import com.example.kinopoisk.databinding.FragmentCollectionDetailsBinding
+import com.example.kinopoisk.domain.model.Movie
 import com.example.kinopoisk.ui.movies.MovieAdapter
 import dagger.hilt.android.AndroidEntryPoint
-import android.app.AlertDialog
 
 @AndroidEntryPoint
 class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details) {
@@ -30,16 +34,26 @@ class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details)
         _binding = FragmentCollectionDetailsBinding.bind(view)
 
         adapter = MovieAdapter(
-            onClick = { },
-            onLongClick = { movie ->
+            onClick = { movie ->
+                val action =
+                    CollectionDetailsFragmentDirections
+                        .actionCollectionDetailsFragmentToMovieDetailsFragment(movie.id)
 
+                findNavController().navigate(action)
+            },
+            onLongClick = { movie ->
                 AlertDialog.Builder(requireContext())
-                    .setTitle("Удалить фильм?")
-                    .setMessage("Удалить \"${movie.name}\"?")
-                    .setPositiveButton("Да") { _, _ ->
+                    .setTitle(R.string.delete_movie_title)
+                    .setMessage(
+                        getString(
+                            R.string.delete_movie_message,
+                            movie.name ?: getString(R.string.no_title)
+                        )
+                    )
+                    .setPositiveButton(R.string.yes) { _, _ ->
                         viewModel.removeMovie(args.collectionId, movie.id)
                     }
-                    .setNegativeButton("Нет", null)
+                    .setNegativeButton(R.string.no, null)
                     .show()
             }
         )
@@ -50,40 +64,32 @@ class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details)
         viewModel.loadCollection(args.collectionId)
 
         viewModel.collection.observe(viewLifecycleOwner) { collection ->
-
             binding.titleTextView.text = collection.collection.name
 
-            // 🔥 МАППИНГ Entity → Movie
             val movies = collection.movies.map {
-                com.example.kinopoisk.domain.model.Movie(
+                Movie(
                     id = it.id,
                     name = it.name,
                     year = it.year,
                     rating = it.rating,
                     description = null,
-                    poster = it.posterUrl?.let { url ->
-                        com.example.kinopoisk.data.model.Poster(url)
-                    }
+                    poster = it.posterUrl?.let(::Poster)
                 )
             }
 
             adapter.submitList(movies)
-
             setupShare(collection)
         }
     }
 
-    private fun setupShare(collection: com.example.kinopoisk.data.db.CollectionWithMovies) {
-
+    private fun setupShare(collection: CollectionWithMovies) {
         binding.buttonShare.setOnClickListener {
-
             val text = buildString {
-
                 append(getString(R.string.collection_share_title, collection.collection.name))
                 append("\n\n")
 
                 collection.movies.forEachIndexed { index, movie ->
-                    append("${index + 1}. ${movie.name ?: "-"}\n")
+                    append("${index + 1}. ${movie.name ?: getString(R.string.no_title)}\n")
                 }
             }
 

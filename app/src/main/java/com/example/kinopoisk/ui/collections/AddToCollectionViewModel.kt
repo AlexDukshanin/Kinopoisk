@@ -1,6 +1,9 @@
 package com.example.kinopoisk.ui.collections
 
-import androidx.lifecycle.*
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.kinopoisk.data.repository.MovieRepository
 import com.example.kinopoisk.domain.model.Movie
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,11 +25,9 @@ class AddToCollectionViewModel @Inject constructor(
         currentMovie = movie
 
         viewModelScope.launch {
-
             val collections = repository.getCollections().first()
 
             val result = collections.map { col ->
-
                 val isSelected = repository
                     .isMovieInCollection(col.collection.id, movie.id)
 
@@ -42,32 +43,25 @@ class AddToCollectionViewModel @Inject constructor(
     }
 
     fun toggle(collection: CollectionUi) {
-
-        val movie = currentMovie ?: return
-
-            viewModelScope.launch {
-
-                if (collection.isSelected) {
-                    repository.removeMovieFromCollection(collection.id, movie.id)
-                } else {
-                    repository.addMovieToCollection(collection.id, movie)
-                }
-            }
-
-            load(movie)
-
-
-    }
-
-    fun createCollection(name: String) {
-
         val movie = currentMovie ?: return
 
         viewModelScope.launch {
+            if (collection.isSelected) {
+                repository.removeMovieFromCollection(collection.id, movie.id)
+            } else {
+                repository.addMovieToCollection(collection.id, movie)
+            }
 
+            load(movie)
+        }
+    }
+
+    fun createCollection(name: String) {
+        val movie = currentMovie ?: return
+
+        viewModelScope.launch {
             val id = repository.createCollection(name)
             repository.addMovieToCollection(id, movie)
-
             load(movie)
         }
     }
