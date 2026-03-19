@@ -26,12 +26,11 @@ class AddToCollectionDialog : DialogFragment() {
     private lateinit var movie: Movie
 
     companion object {
-        private const val KEY_MOVIE_ID = "movie_id"
 
         fun newInstance(movie: Movie): AddToCollectionDialog {
             val dialog = AddToCollectionDialog()
             val args = Bundle()
-            args.putSerializable("movie", movie)
+            args.putParcelable("movie", movie)
             dialog.arguments = args
             return dialog
         }
@@ -39,16 +38,12 @@ class AddToCollectionDialog : DialogFragment() {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
-        binding.btnDone.setOnClickListener {
-            dismiss()
-        }
+        val binding = DialogAddToCollectionBinding.inflate(requireActivity().layoutInflater)
+        _binding = binding
 
-        _binding = DialogAddToCollectionBinding.inflate(layoutInflater)
-
-        movie = requireArguments().getSerializable("movie") as Movie
+        movie = requireArguments().getParcelable("movie")!!
 
         setupRecycler()
-
         observe()
 
         viewModel.load(movie)
@@ -57,13 +52,10 @@ class AddToCollectionDialog : DialogFragment() {
             showCreateDialog()
         }
 
-        val dialog = AlertDialog.Builder(requireContext())
+        return AlertDialog.Builder(requireContext())
             .setView(binding.root)
+            .setCancelable(true)
             .create()
-
-        dialog.setCanceledOnTouchOutside(true)
-
-        return dialog
     }
 
     private fun setupRecycler() {
@@ -77,7 +69,7 @@ class AddToCollectionDialog : DialogFragment() {
     }
 
     private fun observe() {
-        viewModel.collections.observe(requireActivity()) {
+        viewModel.collections.observe(viewLifecycleOwner) {
             adapter.submitList(it)
         }
     }

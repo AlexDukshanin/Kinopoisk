@@ -1,7 +1,8 @@
 package com.example.kinopoisk.domain.model
 
+import android.os.Parcelable
 import com.example.kinopoisk.data.model.Poster
-import java.io.Serializable
+import kotlinx.parcelize.Parcelize
 
 data class Movie(
     val id: Int,
@@ -11,4 +12,4 @@ data class Movie(
     val description: String?,
     val poster: Poster?
 
-    ): Serializable
+    ): Parcelable

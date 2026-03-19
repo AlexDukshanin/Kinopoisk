@@ -45,16 +45,18 @@ class AddToCollectionViewModel @Inject constructor(
 
         val movie = currentMovie ?: return
 
-        viewModelScope.launch {
+            viewModelScope.launch {
 
-            if (collection.isSelected) {
-                repository.removeMovieFromCollection(collection.id, movie.id)
-            } else {
-                repository.addMovieToCollection(collection.id, movie)
+                if (collection.isSelected) {
+                    repository.removeMovieFromCollection(collection.id, movie.id)
+                } else {
+                    repository.addMovieToCollection(collection.id, movie)
+                }
             }
 
             load(movie)
-        }
+
+
     }
 
     fun createCollection(name: String) {
