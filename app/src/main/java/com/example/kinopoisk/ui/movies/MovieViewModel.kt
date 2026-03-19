@@ -45,6 +45,8 @@ class MovieViewModel @Inject constructor(
         loadMovies()
     }
 
+    // Загружает очередную страницу фильмов для текущей категории.
+    // Во время поиска эта функция не выполняется, чтобы не смешивать режимы списка и поиска.
     fun loadMovies() {
         if (currentQuery.isNotBlank() || isLoading || isLastPage) return
         if (_movies.value.isNotEmpty() && currentPage == 1) return
@@ -86,6 +88,7 @@ class MovieViewModel @Inject constructor(
         }
     }
 
+    // Переключает категорию фильмов и полностью перезагружает список.
     fun setCategory(category: MovieCategory) {
         if (_category.value == category && cachedMovies.isNotEmpty() && currentQuery.isBlank()) {
             return
@@ -102,6 +105,8 @@ class MovieViewModel @Inject constructor(
         loadMovies()
     }
 
+    // Запускает поиск фильмов по строке пользователя.
+    // Результат поиска показывает отдельный набор данных, не затрагивая локальный кэш категорий.
     fun searchMovies(query: String) {
         val normalizedQuery = query.trim()
 
@@ -128,6 +133,7 @@ class MovieViewModel @Inject constructor(
         }
     }
 
+    // Возвращает на экран исходный список фильмов после очистки строки поиска.
     fun restoreMovies() {
         currentQuery = ""
         searchJob?.cancel()

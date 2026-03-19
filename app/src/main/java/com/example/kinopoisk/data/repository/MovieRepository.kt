@@ -23,6 +23,8 @@ class MovieRepository @Inject constructor(
     private val collectionDao: CollectionDao
 ) {
 
+    // Загружает список фильмов по выбранной категории и странице.
+    // Здесь определяется логика сортировки для топа, популярных и новых фильмов.
     suspend fun getMovies(category: MovieCategory, page: Int): List<Movie> {
         val (sortField, sortType) = when (category) {
             MovieCategory.TOP -> "rating.kp" to "-1"
@@ -49,6 +51,7 @@ class MovieRepository @Inject constructor(
         }
     }
 
+    // Выполняет поиск фильмов по текстовому запросу через API.
     suspend fun searchMovies(query: String): List<Movie> {
         val response = api.searchMovies(query)
 
@@ -64,11 +67,13 @@ class MovieRepository @Inject constructor(
         }
     }
 
+    // Загружает полную информацию о фильме по его id для экрана деталей.
     suspend fun getMovieById(id: Int): Movie {
         val movieDto = api.getMovieById(id)
         return movieDto.toMovie()
     }
 
+    // Сохраняет фильм в локальную таблицу movies и помечает его как избранный.
     suspend fun addToFavorites(movie: Movie) {
         movieDao.insert(
             MovieEntity(
@@ -83,14 +88,17 @@ class MovieRepository @Inject constructor(
         movieDao.addToFavorites(FavoriteMovieEntity(movieId = movie.id))
     }
 
+    // Удаляет фильм из таблицы избранного.
     suspend fun removeFromFavorites(movieId: Int) {
         movieDao.removeFromFavorites(movieId)
     }
 
+    // Проверяет, находится ли фильм в избранном.
     suspend fun isFavorite(movieId: Int): Boolean {
         return movieDao.isFavorite(movieId)
     }
 
+    // Создаёт новую подборку, а если подборка с таким именем уже есть, возвращает её id.
     suspend fun createCollection(name: String): Int {
         val normalizedName = name.trim()
         val collections = collectionDao.getCollections().first()
@@ -107,6 +115,7 @@ class MovieRepository @Inject constructor(
         }
     }
 
+    // Добавляет фильм в конкретную подборку и при необходимости сохраняет его локально.
     suspend fun addMovieToCollection(collectionId: Int, movie: Movie) {
         movieDao.insert(
             MovieEntity(
@@ -126,6 +135,7 @@ class MovieRepository @Inject constructor(
         )
     }
 
+    // Возвращает поток избранных фильмов из локальной базы данных.
     fun getFavoriteMovies(): Flow<List<Movie>> {
         return movieDao.getFavoriteMovies().map { list ->
             list.map { entity ->
@@ -141,22 +151,28 @@ class MovieRepository @Inject constructor(
         }
     }
 
+    // Возвращает все подборки вместе со списками фильмов внутри них.
     fun getCollections() = collectionDao.getCollections()
 
+    // Загружает одну подборку по id для экрана деталей подборки.
     suspend fun getCollectionById(id: Int) = collectionDao.getCollectionById(id)
 
+    // Проверяет, добавлен ли фильм в выбранную подборку.
     suspend fun isMovieInCollection(collectionId: Int, movieId: Int): Boolean {
         return collectionDao.isMovieInCollection(collectionId, movieId)
     }
 
+    // Удаляет фильм из конкретной подборки.
     suspend fun removeMovieFromCollection(collectionId: Int, movieId: Int) {
         collectionDao.deleteCrossRef(collectionId, movieId)
     }
 
+    // Переименовывает подборку.
     suspend fun renameCollection(id: Int, newName: String) {
         collectionDao.renameCollection(id, newName.trim())
     }
 
+    // Удаляет подборку и её связи с фильмами из промежуточной таблицы.
     suspend fun deleteCollection(id: Int) {
         collectionDao.deleteCrossRefsByCollectionId(id)
         collectionDao.deleteCollection(id)

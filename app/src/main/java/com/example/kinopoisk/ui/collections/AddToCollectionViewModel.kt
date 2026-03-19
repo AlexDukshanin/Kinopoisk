@@ -21,6 +21,7 @@ class AddToCollectionViewModel @Inject constructor(
 
     private var currentMovie: Movie? = null
 
+    // Загружает все подборки и отмечает, в какие из них уже добавлен текущий фильм.
     fun load(movie: Movie) {
         currentMovie = movie
 
@@ -42,6 +43,7 @@ class AddToCollectionViewModel @Inject constructor(
         }
     }
 
+    // Добавляет фильм в подборку или удаляет из неё, если он уже там находится.
     fun toggle(collection: CollectionUi) {
         val movie = currentMovie ?: return
 
@@ -56,6 +58,7 @@ class AddToCollectionViewModel @Inject constructor(
         }
     }
 
+    // Создаёт новую подборку и сразу добавляет в неё текущий фильм.
     fun createCollection(name: String) {
         val movie = currentMovie ?: return
 

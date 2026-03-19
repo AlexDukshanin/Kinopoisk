@@ -23,6 +23,8 @@ class CollectionsFragment : Fragment(R.layout.fragment_collections) {
 
     private lateinit var adapter: CollectionsAdapter
 
+    // Настраивает экран подборок:
+    // короткое нажатие открывает подборку, долгое нажатие показывает действия над ней.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -51,6 +53,7 @@ class CollectionsFragment : Fragment(R.layout.fragment_collections) {
         }
     }
 
+    // Показывает меню действий для выбранной подборки.
     private fun showCollectionActions(collection: CollectionWithMovies) {
         val options = arrayOf(
             getString(R.string.rename_collection),
@@ -68,6 +71,7 @@ class CollectionsFragment : Fragment(R.layout.fragment_collections) {
             .show()
     }
 
+    // Открывает диалог переименования подборки.
     private fun showRenameDialog(collection: CollectionWithMovies) {
         val editText = EditText(requireContext()).apply {
             setText(collection.collection.name)
@@ -88,6 +92,7 @@ class CollectionsFragment : Fragment(R.layout.fragment_collections) {
             .show()
     }
 
+    // Открывает диалог подтверждения удаления подборки.
     private fun showDeleteDialog(collection: CollectionWithMovies) {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.delete_collection)

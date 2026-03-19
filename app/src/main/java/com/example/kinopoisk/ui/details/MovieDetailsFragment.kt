@@ -22,6 +22,8 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
     private val viewModel: MovieDetailsViewModel by viewModels()
     private val args: MovieDetailsFragmentArgs by navArgs()
 
+    // Настраивает экран деталей фильма и обработчики действий:
+    // избранное, шаринг и добавление в подборку.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -77,6 +79,7 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         }
     }
 
+    // Отображает в UI название, год, рейтинг, описание и постер фильма.
     private fun observeMovie() {
         viewModel.movie.observe(viewLifecycleOwner) { movie ->
             binding.titleTextView.text = movie.name ?: getString(R.string.no_title)
@@ -92,6 +95,7 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         }
     }
 
+    // Обновляет иконку и описание кнопки избранного.
     private fun observeFavorite() {
         viewModel.isFavorite.observe(viewLifecycleOwner) { isFav ->
             val icon = if (isFav) {
@@ -112,6 +116,7 @@ class MovieDetailsFragment : Fragment(R.layout.fragment_movie_details) {
         }
     }
 
+    // Показывает ошибку пользователю, если данные фильма не удалось получить.
     private fun observeError() {
         viewModel.errorMessageRes.observe(viewLifecycleOwner) { messageRes ->
             Toast.makeText(requireContext(), getString(messageRes), Toast.LENGTH_LONG).show()

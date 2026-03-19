@@ -28,6 +28,8 @@ class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details)
 
     private lateinit var adapter: MovieAdapter
 
+    // Настраивает экран выбранной подборки:
+    // список фильмов, переход в детали, удаление фильма и шаринг всей подборки.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -82,6 +84,7 @@ class CollectionDetailsFragment : Fragment(R.layout.fragment_collection_details)
         }
     }
 
+    // Формирует текст для шаринга подборки и запускает системное меню "Поделиться".
     private fun setupShare(collection: CollectionWithMovies) {
         binding.buttonShare.setOnClickListener {
             val text = buildString {

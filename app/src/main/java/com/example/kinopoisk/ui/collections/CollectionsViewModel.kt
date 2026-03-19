@@ -13,8 +13,10 @@ class CollectionsViewModel @Inject constructor(
     private val repository: MovieRepository
 ) : ViewModel() {
 
+    // Список подборок читается из локальной базы данных.
     val collections = repository.getCollections().asLiveData()
 
+    // Переименовывает выбранную подборку.
     fun renameCollection(id: Int, newName: String) {
         val normalizedName = newName.trim()
         if (normalizedName.isBlank()) return
@@ -24,6 +26,7 @@ class CollectionsViewModel @Inject constructor(
         }
     }
 
+    // Удаляет подборку из базы данных.
     fun deleteCollection(id: Int) {
         viewModelScope.launch {
             repository.deleteCollection(id)

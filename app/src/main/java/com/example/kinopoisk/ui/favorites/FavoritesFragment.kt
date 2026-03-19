@@ -22,6 +22,8 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
 
     private lateinit var adapter: FavoritesAdapter
 
+    // Настраивает экран избранного:
+    // короткое нажатие открывает детали фильма, долгое нажатие удаляет его из избранного.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -48,6 +50,7 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
         }
     }
 
+    // Показывает подтверждение удаления фильма из избранного.
     private fun showDeleteFavoriteDialog(movie: Movie) {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.remove_from_favorites)

@@ -46,6 +46,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         }
     )
 
+    // Инициализирует экран списка фильмов:
+    // настраивает фильтр по категориям, список, поиск и подписки на данные.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -60,6 +62,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         observeError()
     }
 
+    // Показывает пользователю текст ошибки, если загрузка данных не удалась.
     private fun observeError() {
         viewModel.errorMessageRes.observe(viewLifecycleOwner) { messageRes ->
             Toast.makeText(
@@ -70,6 +73,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         }
     }
 
+    // Настраивает spinner для переключения между категориями фильмов.
     private fun setupSpinner() {
         val categories = resources.getStringArray(R.array.movie_categories)
 
@@ -110,6 +114,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
             }
     }
 
+    // Настраивает сетку с фильмами и бесконечную прокрутку для подгрузки страниц.
     private fun setupRecyclerView() {
         binding.moviesRecyclerView.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.moviesRecyclerView.adapter = adapter
@@ -134,6 +139,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         )
     }
 
+    // Подписывается на поток фильмов из ViewModel и обновляет RecyclerView.
     private fun observeMovies() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(
@@ -154,6 +160,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         }
     }
 
+    // Настраивает поиск фильмов с небольшой задержкой, чтобы не отправлять запрос на каждый символ.
     private fun setupSearch() {
         binding.searchView.setIconifiedByDefault(false)
         binding.searchView.post {
@@ -199,6 +206,7 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         )
     }
 
+    // Принудительно скрывает клавиатуру, когда поиск не находится в фокусе.
     private fun hideKeyboard() {
         val imm = requireContext()
             .getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
@@ -206,6 +214,8 @@ class MoviesFragment : Fragment(R.layout.fragment_movies) {
         imm.hideSoftInputFromWindow(binding.searchView.windowToken, 0)
     }
 
+    // При возврате на вкладку фильмов снимает фокус с поиска,
+    // чтобы клавиатура не появлялась автоматически.
     override fun onResume() {
         super.onResume()
 

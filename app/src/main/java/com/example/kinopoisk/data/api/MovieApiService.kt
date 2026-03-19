@@ -48,7 +48,6 @@ interface MovieApiService {
     ): MoviesResponseDto
 
 
-    //Новый метод
     @GET("v1.4/movie/{id}")
     suspend fun getMovieById(
         @Path("id") id: Int

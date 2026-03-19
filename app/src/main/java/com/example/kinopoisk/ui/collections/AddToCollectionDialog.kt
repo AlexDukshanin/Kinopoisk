@@ -29,6 +29,7 @@ class AddToCollectionDialog : DialogFragment() {
     companion object {
         private const val KEY_MOVIE = "movie"
 
+        // Создаёт диалог и передаёт в него выбранный фильм.
         fun newInstance(movie: Movie): AddToCollectionDialog {
             return AddToCollectionDialog().apply {
                 arguments = Bundle().apply {
@@ -38,6 +39,7 @@ class AddToCollectionDialog : DialogFragment() {
         }
     }
 
+    // Создаёт диалог выбора подборок и запускает загрузку данных для текущего фильма.
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         _binding = DialogAddToCollectionBinding.inflate(requireActivity().layoutInflater)
 
@@ -64,6 +66,7 @@ class AddToCollectionDialog : DialogFragment() {
             .create()
     }
 
+    // Настраивает список подборок внутри диалога.
     private fun setupRecycler() {
         adapter = AddToCollectionAdapter { collection ->
             viewModel.toggle(collection)
@@ -73,6 +76,7 @@ class AddToCollectionDialog : DialogFragment() {
         binding.recyclerView.adapter = adapter
     }
 
+    // Подписывается на изменения списка подборок и обновляет отображение.
     private fun observeCollections() {
         viewModel.collections.observe(this) { collections ->
             if (_binding != null) {
@@ -81,6 +85,7 @@ class AddToCollectionDialog : DialogFragment() {
         }
     }
 
+    // Показывает отдельный диалог создания новой подборки.
     private fun showCreateDialog() {
         val editText = EditText(requireContext()).apply {
             hint = getString(R.string.collection_name_hint)

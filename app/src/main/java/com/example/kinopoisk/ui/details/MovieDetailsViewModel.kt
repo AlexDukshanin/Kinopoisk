@@ -25,6 +25,7 @@ class MovieDetailsViewModel @Inject constructor(
     private val _errorMessageRes = MutableLiveData<Int>()
     val errorMessageRes: LiveData<Int> = _errorMessageRes
 
+    // Загружает данные фильма и сразу проверяет, находится ли он в избранном.
     fun loadMovie(id: Int) {
         viewModelScope.launch {
             try {
@@ -37,6 +38,8 @@ class MovieDetailsViewModel @Inject constructor(
         }
     }
 
+    // Переключает состояние фильма в избранном.
+    // Если фильм уже сохранён, он удаляется, иначе добавляется.
     fun toggleFavorite() {
         val movie = _movie.value ?: return
 
