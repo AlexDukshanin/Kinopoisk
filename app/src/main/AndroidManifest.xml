@@ -22,7 +22,7 @@
             android:exported="true"
             android:theme="@style/Theme.Kinopoisk">
 
-            <!-- Launcher activity (первая открывается при запуске приложения) -->
+            <!-- Launcher activity -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
